@@ -58,6 +58,12 @@
     background: var(--tint); color: var(--navy); border-radius: 999px;
     padding: 3px 11px; font-size: 0.85rem; font-weight: 600;
   }
+  .shot { margin: 18px 0 0; }
+  .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+  .shot figcaption { font-size: 0.9rem; color: var(--grey); margin-top: 6px; }
+  .more { margin: 14px 0 0; font-weight: 600; }
+  .more a { color: var(--navy); }
+  .more span { color: var(--grey); font-weight: 400; }
   hr { border: 0; border-top: 1px solid var(--line); margin: 34px 0 0; }
   footer { border-top: 1px solid var(--line); padding: 26px 24px 40px; color: var(--grey); font-size: 0.95rem; }
   footer a { color: var(--navy); }
@@ -136,6 +142,11 @@
         <li><strong>Privatliv og dokumentation:</strong> GPS-data holdes ude af AI-delen, og README og
           beslutningslog vægtes lige så højt som koden.</li>
       </ul>
+      <figure class="shot">
+        <img src="cycling-ai/img/profile.jpg" alt="Højdeprofil af en 81 km tur farvet efter watt, rød og orange på stigningerne og mørk på nedkørslen" width="2280" height="642" loading="lazy">
+        <figcaption>Fra dashboardet: højdeprofilen af en 81 km tur farvet efter watt. De hårde indsatser ligger på stigningerne, og den mørke strækning er nedkørslen.</figcaption>
+      </figure>
+      <p class="more"><a href="cycling-ai/">Læs hele casen med arkitektur, stresstests og flere skærmbilleder &rarr;</a> <span>(engelsk)</span></p>
       <div class="tags"><span class="tag">Python</span><span class="tag">DuckDB</span><span class="tag">Streamlit</span><span class="tag">Ollama</span><span class="tag">Claude API</span></div>
     </section>
 
