@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badgers film tool</title>
+<meta name="claude:search" content="Case study of a home-built American football film tool that finds each snap in game film, cuts one clip per play, reads the line of scrimmage from the painted yard lines, and pre-fills a Hudl-format play log. Green turf header with a player-speed chart of one drive, results tables, screenshots of the tagger, design principles, failures with their fixes, and what is built versus planned.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a coach's own write-up, plain and exact, numbers first
+   IDEA a film-room breakdown sheet laid over a turf field: chalk yard lines, orange chain-pole markers
+   PICTURE one drive's player-speed trace across the field, each detected snap marked by an orange pole
+   COLOUR turf green band, white ground, near-black ink, chain-pole orange for what matters
+   TYPE Barlow Condensed (stadium lettering) + Inter
+   LAYOUT green band with title, four figures and the full-width chart; then sections, text beside its graphic */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1511);--ink:light-dark(#111a15,#e8efe9);--mute:light-dark(#4d5a52,#a3b2a8);--line:light-dark(#dfe5e1,#26332b);--panel:light-dark(#f3f6f4,#15201a);--turf:light-dark(#1d6b3a,#123f24);--turf2:light-dark(#18592f,#0e331d);--chalk:#ffffff;--pole:#ff6a13;--bad:light-dark(#b42318,#ff8a7a);--ok:light-dark(#1d6b3a,#7fd49a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,54px);max-width:20ch}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:14px}
+h3{font-size:22px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:linear-gradient(180deg,var(--turf),var(--turf2));color:#fff}
+.hero p{color:#e3f1e7}
+.lede{font-size:18px;margin-top:14px}
+.by{font-weight:600;color:#fff!important;margin-top:6px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:2px;margin:26px 0 8px;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.25)}
+.fg{background:var(--turf2);padding:12px 14px}
+.fg b{display:block;font:700 clamp(30px,3.6vw,42px)/1 "Barlow Condensed",sans-serif;color:#fff}
+.fg span{font-size:14px;color:#d4e8da}
+.fig{position:relative;height:300px;margin-top:18px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:14px;color:#d4e8da;margin-top:8px}
+svg text{font:13px Inter,sans-serif}
+.nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);display:flex;gap:18px;overflow-x:auto;white-space:nowrap;font-size:15px}
+.nav a{flex:none;text-decoration:none;color:var(--mute)}.nav a:hover{color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.route{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:18px 0 6px;counter-reset:s}
+.st{position:relative;padding:14px 12px 14px 14px;border-top:6px solid var(--turf);background:var(--panel)}
+.st+.st{border-left:1px solid var(--line)}
+.st b{display:block;font:700 20px/1.1 "Barlow Condensed",sans-serif}
+.st small{display:block;color:var(--mute);font-size:13px;margin-top:4px;line-height:1.4}
+.st.hot{border-top-color:var(--pole)}
+.st code{font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;padding:1px 8px;border-radius:3px;font-size:13px;font-weight:600;white-space:nowrap}
+.y{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.p{background:color-mix(in srgb,var(--pole) 18%,transparent);color:light-dark(#a8420a,#ffb07f)}
+.x{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.shot{margin:0;border:1px solid var(--line)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:14px;color:var(--mute);padding:8px 10px;border-top:1px solid var(--line)}
+.alt{background:var(--panel)}
+ul{padding-left:20px;margin:0 0 12px;max-width:68ch}li{margin-bottom:6px}
+.note{font-size:14px;color:var(--mute)}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{border-top:6px solid var(--turf)}
+.back{display:inline-block;color:#e3f1e7;font-size:15px;text-decoration:none;margin-bottom:18px}.back:hover{color:#fff;text-decoration:underline}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{border-top:4px solid var(--pole);background:var(--panel);padding:16px}
+.card p{margin:0;font-size:15px}
+@media(max-width:860px){.route{grid-template-columns:repeat(3,minmax(0,1fr))}.st:nth-child(4){border-left:0}}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.fig{height:240px}}
+@media(max-width:600px){.route{grid-template-columns:minmax(0,1fr)}.st+.st{border-left:0}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;color:var(--mute);font-size:12px}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap">
+  <a class="back" href="../">&larr; Back to portfolio</a>
+  <h1>From raw game film to a tagged play log, three keys a play</h1>
+  <p class="lede">A film tool for the Odense Badgers, a Danish American football club. It finds every snap in a game film, cuts one clip per play, reads the line of scrimmage off the painted yard lines, works out down and distance, and hands the coach a pre-filled log in Hudl's import format.</p>
+  <p class="by">Anders Søby, M.Sc. Sport Science and Health, Head Coach Odense Badgers.</p>
+  <div class="figs">
+   <div class="fg"><b>7 / 7</b><span>snaps found on a hand-marked drive, 0 false alarms</span></div>
+   <div class="fg"><b>0.5 yd</b><span>median line-of-scrimmage error vs the club's Hudl tags</span></div>
+   <div class="fg"><b>86%</b><span>downs right from film alone; 91% once penalties are tagged</span></div>
+   <div class="fg"><b>129 / 129</b><span>play types reproduced by the rules engine on a real tagged game</span></div>
+  </div>
+  <div class="fig" id="chart" role="img" aria-label="Player speed over a seven-minute drive with the seven detected snaps marked"><svg id="s"></svg></div>
+  <p class="cap">One drive, kickoff to interception, 7 minutes of wide-angle film. The line is how fast the players move (80th percentile, body heights per second, camera motion removed). Orange poles are the snaps the detector found; the chalk ticks under them are the hand-marked truth. The timeout at 5:31 makes no snap, so the motion detector lists it for review instead.</p>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Sections"><a href="#problem">Problem</a><a href="#pipeline">Pipeline</a><a href="#tagger">Tagger</a><a href="#results">Results</a><a href="#principles">Principles</a><a href="#misses">What went wrong</a><a href="#insights">Insights</a><a href="#next">Next</a></nav>
+
+<section class="band" id="problem">
+ <div class="wrap two">
+  <div>
+   <h2>Tagging film by hand costs a coach a night per game</h2>
+   <p>Every play in Hudl needs a row: offense, defense or kick, quarter, series, down, distance, yard line, play type, result and gain. At around 130 plays a game, that is a long evening of pausing, rewinding and typing, every week of the season.</p>
+   <p>The paid way out is Hudl Assist, a done-for-you breakdown at $250 to $1,700 per team per season on top of a Hudl plan. The camera makers that clubs in Denmark actually film with (Veo, Pixellot, Spiideo) record American football fine, but their automatic analytics are built for soccer and do no football play tagging.</p>
+   <p>So the goal was set early: automate as much as possible, and turn the typing that remains into confirm-or-fix.</p>
+  </div>
+  <div class="scroll">
+   <table class="stack">
+    <thead><tr><th>Option</th><th>Cuts plays</th><th>Tags plays</th><th>Football</th></tr></thead>
+    <tbody>
+     <tr><td data-l="Option">Hudl, coach tags</td><td data-l="Cuts plays">Camera or by hand</td><td data-l="Tags plays">By hand</td><td data-l="Football"><span class="tag y">Yes</span></td></tr>
+     <tr><td data-l="Option">Hudl Assist</td><td data-l="Cuts plays">Service</td><td data-l="Tags plays">Service, paid per season</td><td data-l="Football"><span class="tag y">Yes</span></td></tr>
+     <tr><td data-l="Option">Veo, Pixellot, Spiideo</td><td data-l="Cuts plays">Auto camera</td><td data-l="Tags plays">Soccer-first analytics</td><td data-l="Football"><span class="tag p">Records only</span></td></tr>
+     <tr><td data-l="Option">This tool</td><td data-l="Cuts plays">Automatic</td><td data-l="Tags plays">Pre-filled, coach confirms</td><td data-l="Football"><span class="tag y">Yes</span></td></tr>
+    </tbody>
+   </table>
+   <p class="note" style="margin-top:8px">Vendor features and Hudl Assist's price as published on their sites, checked December 2026.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="pipeline">
+ <div class="wrap">
+  <h2>Six steps, each one checkable on its own</h2>
+  <p>Python, OpenCV, FFmpeg and a YOLO person detector on a laptop GPU (RTX 3060, 6 GB). Nothing leaves the laptop. The tagger is one offline HTML file.</p>
+  <div class="route">
+   <div class="st"><b>Film</b><small>MP4 from an auto camera (Veo now, an XbotGo Falcon later)</small></div>
+   <div class="st hot"><b>Cut</b><small>Snap and end of every play from player speed; one clip each</small></div>
+   <div class="st hot"><b>Field</b><small>Yard lines mapped; players placed on the field; line of scrimmage</small></div>
+   <div class="st hot"><b>Series</b><small>Down and distance from the LOS, the chains and penalty flags</small></div>
+   <div class="st"><b>Tag</b><small>Coach confirms type, result and gain; the engine derives the rest</small></div>
+   <div class="st"><b>Hudl</b><small>CSV with Hudl's own column names, plus the clips</small></div>
+  </div>
+  <div class="two" style="margin-top:28px">
+   <div>
+    <h3>Finding the snap</h3>
+    <p>Players stand still before the snap and all move at once on it. YOLO finds every person 5 times a second; the camera's pan and zoom are removed with a similarity transform fitted to background points; speeds are measured in body heights per second, so zoom and distance from the camera don't matter. A snap is a jump of at least 0.45 in the 80th-percentile speed; the play ends when it settles back. A second, optical-flow detector catches short events like a timeout and lists them for a quick review.</p>
+    <h3>Reading the field</h3>
+    <p>Each frame is registered to a calibrated reference frame (SIFT + RANSAC homography), so the painted yard lines give every player a field position. The two teams are split by jersey shade, and the line of scrimmage is where they separate most cleanly in the stillest frame before the snap. On a stadium filmed with a panning camera, all 129 snap frames are stitched into one panorama and the yard lines are found in that.</p>
+   </div>
+   <div>
+    <h3>Using what the officials carry</h3>
+    <p>The orange chain poles are found by colour and give the line to gain on every play. The down box, a small orange marker at head height on the far sideline, matched the players' line within 0.7 yd on 5 of 6 plays. A small referee classifier (20 of 20 found) showed that the umpire always stands 5 to 7 yd on the defensive side of the ball, a second check on the spot.</p>
+    <h3>Down and distance</h3>
+    <p>Series logic runs on the measured lines: first down when the line passes the chains, a replayed down when a yellow flag appears on the grass near the ball. Which team has the ball comes from formation depth (the defence keeps safeties 8 to 12 yd deep), 86 to 92% per play across two games once possession is smoothed over a drive.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="tagger">
+ <div class="wrap">
+  <h2>The tagger asks only what film can't answer</h2>
+  <div class="two">
+   <div>
+    <p>The coach presses one key per play (R run, P pass, K kickoff...), a number for the result, and the gain. A rules engine derives ODK, quarter, series, down, distance and yard line, and keeps them right when any earlier row is corrected.</p>
+    <p>With cutter output loaded, the video jumps to three seconds before each snap and the drive start and gain arrive pre-filled from the measured line of scrimmage, with the chains' down and distance shown as a cross-check. A plain run becomes R, Enter, Enter.</p>
+    <p>Replaying a real Hudl-tagged game of 129 plays through the engine reproduces every play type and 128 of 129 ODK values, with 25 manual inputs in total: 19 drive starts, 2 possession calls on fumbled punts and 4 fixes where the original tags were inconsistent.</p>
+    <p class="note">The screenshots show a made-up six-play series typed in for this page, with no film loaded.</p>
+   </div>
+   <div>
+    <figure class="shot"><img src="tag_top.jpg" alt="Tagger with the next play card showing 2nd and 12, ball on own 46, and the play-type keys" width="800" height="400"><figcaption>The next-play card: the engine already knows it is 2nd &amp; 12 from the own 46.</figcaption></figure>
+    <figure class="shot" style="margin-top:14px"><img src="tag_log.jpg" alt="Play log with derived down, distance and yard line columns" width="800" height="295"><figcaption>The play log in Hudl's columns. Only type, result and gain were typed.</figcaption></figure>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="results">
+ <div class="wrap">
+  <h2>Measured against film with known answers</h2>
+  <p>Three games: a Veo-filmed league game between two other clubs with hand-marked truth, a Badgers away game with the club's own Hudl breakdown (129 plays), and a third game on artificial turf with no tags.</p>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Task</th><th>Test</th><th>Result</th><th>Status</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Task">Snap detection</td><td data-l="Test">1 drive, hand-marked</td><td data-l="Result">7/7 snaps within 1.5 s, 0 false alarms</td><td data-l="Status"><span class="tag y">Works</span></td></tr>
+    <tr><td data-l="Task">Snap detection, full game</td><td data-l="Test">Veo game, 3+ hours</td><td data-l="Result">173 snaps, 141 review candidates; not verified</td><td data-l="Status"><span class="tag p">Needs tuning</span></td></tr>
+    <tr><td data-l="Task">Line of scrimmage</td><td data-l="Test">110 plays vs Hudl</td><td data-l="Result">99 read; median 0.5 yd off, 76% within 1 yd, 90% within 2</td><td data-l="Status"><span class="tag y">Works</span></td></tr>
+    <tr><td data-l="Task">Down</td><td data-l="Test">109 plays vs Hudl</td><td data-l="Result">86%; 91% with penalties tagged</td><td data-l="Status"><span class="tag y">Works</span></td></tr>
+    <tr><td data-l="Task">Distance</td><td data-l="Test">109 plays vs Hudl</td><td data-l="Result">84% within 1.5 yd</td><td data-l="Status"><span class="tag y">Works</span></td></tr>
+    <tr><td data-l="Task">Offense or defense</td><td data-l="Test">Trained on one game, tested on the other</td><td data-l="Result">86% and 92% per play</td><td data-l="Status"><span class="tag p">Hint only</span></td></tr>
+    <tr><td data-l="Task">Turf field, painted numbers</td><td data-l="Test">101 plays, no truth</td><td data-l="Result">81 read; two methods agree to 0.5 yd median</td><td data-l="Status"><span class="tag p">Unscored</span></td></tr>
+    <tr><td data-l="Task">Run or pass</td><td data-l="Test">86 to 103 plays, cross-validated</td><td data-l="Result">About 70% (66% in block CV); chance is 51%</td><td data-l="Status"><span class="tag x">Not good enough</span></td></tr>
+    <tr><td data-l="Task">Kick or scrimmage play</td><td data-l="Test">Both tagged games</td><td data-l="Result">Misses half the kicks</td><td data-l="Status"><span class="tag x">Not usable</span></td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p class="note" style="margin-top:10px">Analysis speed on the laptop: about 2.5 minutes of person detection per 7 minutes of film.</p>
+ </div>
+</section>
+
+<section class="band" id="principles">
+ <div class="wrap">
+  <h2>Design principles behind the decisions</h2>
+  <div class="cards">
+   <div class="card"><h3>Confirm or fix, never guess</h3><p>The machine pre-fills only what it measures well (snap time, yard line, gain, down and distance). Run or pass at about 70% stays blank: a wrong guess costs the coach more than an empty cell.</p></div>
+   <div class="card"><h3>Store inputs, derive the rest</h3><p>The tagger saves only what the coach typed. Down, distance, series and yard line are recomputed every time, so fixing play 12 corrects plays 13 to 129 too.</p></div>
+   <div class="card"><h3>Speak Hudl exactly</h3><p>Column names, ODK codes and the minus-for-own-half yard line are copied from the club's own export, so the output goes straight into the tool the club already uses.</p></div>
+   <div class="card"><h3>Err towards keeping plays</h3><p>Detected play ends run long, and doubtful motion becomes a review candidate rather than being dropped. A clip that's too long can be trimmed; a missing play is lost.</p></div>
+   <div class="card"><h3>Test against real tagged games</h3><p>A real 129-play Hudl breakdown and a hand-marked drive are fixed tests that must keep passing after every change. Tuning happens on real footage, not assumptions.</p></div>
+   <div class="card"><h3>Local, offline, few dependencies</h3><p>Film never leaves the laptop. The tagger is a single HTML file that opens in any browser with no server and no install.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="misses">
+ <div class="wrap">
+  <h2>What went wrong, and the fix for each</h2>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Problem</th><th>Fix</th><th>Outcome</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Problem">Veo exports carry a silent audio track, so there is no whistle to listen for.</td><td data-l="Fix">Detect the snap from player speed instead; keep the audio code for the club's own camera.</td><td data-l="Outcome"><span class="tag y">Fixed</span></td></tr>
+    <tr><td data-l="Problem">A timeout makes no snap, so the player-speed detector missed it.</td><td data-l="Fix">Run an optical-flow detector alongside and list its extra events as review candidates.</td><td data-l="Outcome"><span class="tag y">Fixed</span></td></tr>
+    <tr><td data-l="Problem">Referee stripes are too fine on wide film for colour rules.</td><td data-l="Fix">Embed each person with a pretrained image model and train a small logistic regression.</td><td data-l="Outcome"><span class="tag y">20 of 20 found</span></td></tr>
+    <tr><td data-l="Problem">Hudl clips from a panning camera share no single reference view of the field.</td><td data-l="Fix">Register all 129 snap frames to each other and stitch them into one panorama, then find yard lines there.</td><td data-l="Outcome"><span class="tag y">0.5 yd median</span></td></tr>
+    <tr><td data-l="Problem">On artificial turf the paint mask fired on turf texture, and about 15% of frames took sideline-direction lines for yard lines.</td><td data-l="Fix">A turf-specific paint mask; pick yard lines by the direction they converge to; require painted numbers on every tenth line.</td><td data-l="Outcome"><span class="tag p">81 of 101 read, unscored</span></td></tr>
+    <tr><td data-l="Problem">On one play the down box stood in front of a chain pole and merged with it.</td><td data-l="Fix">Fall back to the nearest chain pole within 2.5 yd.</td><td data-l="Outcome"><span class="tag p">About 2 yd off there</span></td></tr>
+    <tr><td data-l="Problem">One run-or-pass model scored 95%: a diverging fit produced NaNs that counted as correct.</td><td data-l="Fix">Check every model against shuffled labels and block cross-validation.</td><td data-l="Outcome"><span class="tag y">Caught; real figure about 70%</span></td></tr>
+    <tr><td data-l="Problem">The ball is 5 to 8 pixels and blurred, so YOLO's ball class fired on cones and helmets.</td><td data-l="Fix">Classify from how each team moves after the snap; a fine-tuned video model was also tried (59%).</td><td data-l="Outcome"><span class="tag x">Not solved; shelved</span></td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="insights">
+ <div class="wrap two">
+  <div>
+   <h2>Insights from building it</h2>
+   <ul>
+    <li><b>The officials carry the measurements.</b> The chain poles give the line to gain on every play, the down box marks the spot, and the umpire always stands 5 to 7 yd on the defensive side of the ball.</li>
+    <li><b>Measure in body heights.</b> Speeds in body heights per second ignore zoom and distance from the camera, which is what made one snap threshold work across a whole drive.</li>
+    <li><b>Football structure beats generic vision.</b> Whole-frame image features scored at chance on run or pass; features built on teams, attack direction and depth reached about 70%.</li>
+    <li><b>Most of a play log is arithmetic.</b> Given type, result, gain and drive starts, a rules engine rebuilt a real 129-play log with 25 manual inputs.</li>
+   </ul>
+  </div>
+  <div>
+   <h2>What I learned</h2>
+   <ul>
+    <li>Get a fixed truth set first: a hand-marked drive and a real tagged game made every change measurable in seconds.</li>
+    <li>Distrust a result that looks too good; shuffled labels are a cheap check.</li>
+    <li>Pick the problem the footage can answer. Yard lines and jerseys are visible on wide film; the ball is not.</li>
+    <li>A hundred labelled plays is not enough for a video model. More tagged games matter more than a bigger network.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="next">
+ <div class="wrap two">
+  <div>
+   <h2>Built today</h2>
+   <ul>
+    <li>Play cutter with review page and clip export</li>
+    <li>Line of scrimmage, chains, down box and referee detection</li>
+    <li>Down and distance from film, and an offense-or-defense hint</li>
+    <li>Tagger with rules engine, cutter import and Hudl CSV export</li>
+   </ul>
+  </div>
+  <div>
+   <h2>Planned, not built</h2>
+   <ul>
+    <li>Tune the full-game review list (141 candidates is too many)</li>
+    <li>Calibrate the field automatically instead of by hand per camera position</li>
+    <li>Read the scoreboard overlay and the down-box number on higher-resolution film</li>
+    <li>Run or pass again once more of the club's tagged games are exported</li>
+    <li>Confirm Hudl's import matches rows to clips by order</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p class="note">Built by Anders Søby, M.Sc. Sport Science and Health, Head Coach Odense Badgers, with Claude Code as coding partner. Figures are from the project's own test runs and notes, December 2026. Screenshots show the tool only; no game footage is shown, to keep players and other clubs out of the page.</p>
+  <p class="note"><a href="../">&larr; Back to portfolio</a></p>
+ </div>
+</footer>
+
+<script>
+{
+const sig=[0.41,0.35,0.26,0.38,0.3,0.42,0.5,1.61,2.82,2.49,2.17,1.87,1.47,1.38,1.31,1.05,1.06,1.52,0.96,1.11,0.89,0.94,0.94,0.79,0.71,0.74,0.87,1.01,0.81,0.73,0.5,0.69,0.62,0.6,0.58,0.6,0.73,0.7,0.62,0.62,0.67,0.64,0.75,0.69,0.53,0.49,0.5,0.78,0.69,0.69,0.59,0.48,0.39,0.45,0.53,0.4,0.54,0.39,0.47,0.41,0.46,1.29,1.78,1.65,1.02,0.9,0.73,0.81,0.68,0.76,0.86,0.66,0.64,0.7,0.67,0.66,0.55,0.56,0.49,0.5,0.53,0.54,0.41,0.38,0.38,0.38,0.31,0.26,0.38,0.39,0.34,0.64,0.92,0.63,0.61,0.77,0.48,0.37,0.34,0.46,0.39,0.27,0.48,0.48,1.5,1.81,1.39,1.47,3.0,2.86,2.55,1.89,1.56,1.05,1.01,0.67,0.99,0.81,0.75,0.77,0.86,0.81,0.78,0.47,0.69,0.71,0.55,0.64,0.66,0.69,0.61,0.59,0.37,0.49,0.57,0.37,0.52,0.4,0.46,0.48,0.34,0.39,0.29,0.29,0.29,0.16,0.24,0.33,0.39,0.46,0.5,0.56,0.89,0.75,0.8,0.61,0.55,0.5,0.44,0.29,0.29,0.34,0.34,0.22,0.47,0.24,0.71,1.11,1.25,0.93,0.97,0.99,0.91,1.01,1.29,0.95,0.69,0.66,0.79,0.54,0.48,0.55,0.6,0.54,0.41,0.54,0.41,0.38,0.41,0.42,0.43,0.29,0.27,0.48,0.65,0.37,0.4,0.31,0.29,0.3,0.34,0.35,0.28,0.22,0.22,0.49,0.6,0.83,0.82,0.48,0.41,0.52,0.51,0.32,0.44,1.13,1.18,1.35,1.21,1.31,1.2,1.04,0.75,0.7,0.66,0.77,0.68,0.73,0.69,0.62,0.6,0.59,0.35,0.49,0.33,0.33,0.42,0.39,0.45,0.52,0.42,0.35,0.39,0.42,0.64,0.43,0.52,0.67,0.64,0.57,0.43,0.47,0.43,0.29,0.33,0.25,0.3,0.25,1.2,1.77,1.06,1.25,0.82,0.79,0.75,0.7,0.64,0.51,0.46,0.7,0.48,0.39,0.44,0.4,0.64,0.62,0.58,0.8,0.57,0.48,0.29,0.43,0.29,0.5,0.55,0.6,0.58,0.56,0.56,0.54,0.5,0.66,0.66,0.38,0.48,0.71,0.56,0.59,0.53,0.51,0.39,0.51,0.56,0.56,0.57,0.51,0.49,0.46,0.38,0.64,0.52,0.49,0.39,0.3,0.38,0.28,0.23,0.24,0.28,0.29,0.58,0.62,0.7,0.64,0.44,0.35,0.38,0.3,0.37,0.56,0.5,0.63,0.45,0.38,0.51,0.36,0.61,0.58,0.55,0.68,0.71,0.69,0.69,0.51,0.68,0.65,0.52,0.47,0.45,0.34,0.37,0.45,0.5,0.37,0.34,0.47,0.35,0.48,0.43,0.34,0.52,0.36,0.26,0.49,0.52,0.63,0.59,0.57,0.67,0.65,0.65,0.7,0.42,0.66,0.52,0.5,0.55,0.48,0.52,0.69,0.64,0.8,0.97,0.7,0.57,0.67,0.61,0.61,0.66,0.52,0.66,0.47,0.53,0.47,0.59,0.3,0.45,0.44,0.57,0.34,0.8,1.57,1.37,1.14,0.99,1.6,1.01,1.14,0.85,1.08,0.83,0.86,0.7,0.68,0.83,1.18,1.0,0.92,0.83,0.72,0.8,0.8,0.72,0.95,0.82,0.86,0.78,0.71,0.87,1.11,0.8];
+const snaps=[[7.0,7.5,'Kickoff','KO'],[61.4,60,'Run','Run'],[104.2,103,'Pass','Pass'],[166.4,166,'Run','Run'],[215.0,215,'Incomplete','Inc'],[258.6,258.5,'False start','FS'],[400.4,399.5,'Interception','INT']];
+const s=document.getElementById('s');
+const fmt=t=>Math.floor(t/60)+':'+String(Math.round(t%60)).padStart(2,'0');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const nar=W<560,m={l:nar?8:34,r:8,t:44,b:30},T=430,Y=3.2;
+ const x=t=>m.l+(W-m.l-m.r)*t/T,y=v=>m.t+(H-m.t-m.b)*(1-v/Y);
+ let g='';
+ for(let t=0;t<=T;t+=30){const major=t%60===0;g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${m.t-8}" y2="${H-m.b}" stroke="#fff" stroke-opacity="${major?.32:.14}" stroke-width="${major?2:1}"/>`;if(major&&(!nar||t%120===0))g+=`<text x="${x(t)}" y="${H-10}" fill="#d4e8da" text-anchor="middle">${t/60} min</text>`;}
+ if(!nar)[1,2,3].forEach(v=>{g+=`<text x="${m.l-8}" y="${y(v)+4}" fill="#d4e8da" text-anchor="end">${v}</text>`;});
+ let d='M'+x(0)+','+y(0);sig.forEach((v,i)=>{d+=' L'+x(i).toFixed(1)+','+y(Math.min(v,Y)).toFixed(1);});
+ const area=d+' L'+x(sig.length-1)+','+y(0)+' Z';
+ g+=`<path d="${area}" fill="#fff" fill-opacity=".14"/><path d="${d.replace(/^M[^L]*L/,'M')}" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>`;
+ g+=`<line x1="${x(330.7)}" x2="${x(330.7)}" y1="${y(1.9)}" y2="${H-m.b}" stroke="#fff" stroke-dasharray="3 4" stroke-opacity=".7"/><text x="${x(330.7)}" y="${y(1.9)-6}" fill="#fff" text-anchor="middle">${nar?'TO':'Timeout'}</text>`;
+ snaps.forEach(([d0,tr,lab,sh],i)=>{const X=x(d0),top=m.t-14;
+  g+=`<line x1="${x(tr)}" x2="${x(tr)}" y1="${H-m.b}" y2="${H-m.b+7}" stroke="#fff" stroke-width="3"/>`;
+  g+=`<line x1="${X}" x2="${X}" y1="${top}" y2="${H-m.b}" stroke="#ff6a13" stroke-width="3"/><rect x="${X-5}" y="${top-4}" width="10" height="14" rx="2" fill="#ff6a13"/>`;
+  const anchor=i===0?'start':(i===snaps.length-1?'end':'middle'),dx=i===0?-2:(i===snaps.length-1?2:0);
+  g+=`<text x="${X+dx}" y="${top-10}" fill="#fff" font-weight="600" text-anchor="${anchor}">${nar?sh:lab}</text>`;});
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=g;};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+}
+</script>
+</body>
+</html>
