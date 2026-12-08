@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anders Kirkemann Søby · Portfolio</title>
+<meta name="description" content="Portfolio: AI og digitale værktøjer i praksis i idrætten – Anders Kirkemann Søby, cand.scient. i Idræt & Sundhed og cheftræner i Odense Badgers.">
+<style>
+  :root {
+    --navy: #1F3A5F;
+    --ink: #1d2430;
+    --grey: #5a6472;
+    --line: #d9e0ea;
+    --tint: #eef2f7;
+    --bg: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    font-size: 17px;
+  }
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 56px 24px 44px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header h1 { margin: 0; font-size: 2.2rem; line-height: 1.15; letter-spacing: -0.01em; }
+  header .tagline { margin: 8px 0 18px; font-size: 1.15rem; color: #d6e0ee; }
+  header .meta { font-size: 0.95rem; color: #c3cfe0; }
+  header .meta a { color: #fff; }
+  nav {
+    border-bottom: 1px solid var(--line);
+    background: #fff;
+    position: sticky; top: 0; z-index: 1;
+  }
+  nav .wrap { display: flex; gap: 22px; padding: 12px 24px; overflow-x: auto; white-space: nowrap; }
+  nav a { color: var(--navy); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+  nav a:hover { text-decoration: underline; }
+  main { padding: 8px 24px 40px; }
+  .intro { font-size: 1.08rem; margin: 32px 0 8px; }
+  section { padding-top: 28px; }
+  section h2 {
+    color: var(--navy); font-size: 1.45rem; margin: 0 0 2px; line-height: 1.25;
+  }
+  .num { color: #8a9bb3; font-weight: 600; margin-right: 6px; }
+  .context { color: var(--grey); font-style: italic; font-size: 0.95rem; margin: 0 0 12px; }
+  h3 { font-size: 1.02rem; margin: 18px 0 6px; }
+  ul { padding-left: 1.2em; margin: 8px 0 0; }
+  li { margin-bottom: 8px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .tag {
+    background: var(--tint); color: var(--navy); border-radius: 999px;
+    padding: 3px 11px; font-size: 0.85rem; font-weight: 600;
+  }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 34px 0 0; }
+  footer { border-top: 1px solid var(--line); padding: 26px 24px 40px; color: var(--grey); font-size: 0.95rem; }
+  footer a { color: var(--navy); }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    header { padding: 40px 20px 32px; }
+    header h1 { font-size: 1.8rem; }
+    main, footer { padding-left: 20px; padding-right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Anders Kirkemann Søby</h1>
+    <p class="tagline">AI og digitale værktøjer i praksis i idrætten</p>
+    <p class="meta">
+      cand.scient. i Idræt &amp; Sundhed (SDU) · Cheftræner, Odense Badgers<br>
+      <a href="mailto:anderssoeby@gmail.com">anderssoeby@gmail.com</a> · +45&nbsp;2613&nbsp;9836 · Odense
+    </p>
+  </div>
+</header>
+
+<nav aria-label="Indhold">
+  <div class="wrap">
+    <a href="#badgers">Odense Badgers</a>
+    <a href="#bike">AI_bike_analyst</a>
+    <a href="#data">Dataanalyse</a>
+    <a href="#kontakt">Kontakt</a>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+
+    <p class="intro">
+      Jeg bruger AI som et praktisk værktøj i foreningsarbejdet: til at tage noget af det tidskrævende
+      forarbejde, så der bliver mere tid til træning og spillere. Samtidig har jeg selv bygget et
+      AI-værktøj fra bunden og ved derfor, hvor det virker, og hvor det fejler. Her er konkrete
+      eksempler fra min hverdag som træner, fra et eget dataprojekt og fra analyse af min egen træning.
+    </p>
+
+    <section id="badgers">
+      <h2><span class="num">1</span>AI i foreningens hverdag – Odense Badgers</h2>
+      <p class="context">Cheftræner for seniorholdet siden 2025 · frivillig trænerstab på otte</p>
+      <p>Playbog, filmanalyse og kampdagsmateriale tager mange timer for en frivillig trænerstab.
+        Her bruger jeg Claude som sparringspartner og arbejdsredskab:</p>
+      <ul>
+        <li><strong>Playbog 2027:</strong> Forsvarets fronter, blitzpakker og dækninger er udviklet i samarbejde
+          med Claude, bl.a. ved at analysere Brian Flores' forsvar og tilpasse principperne til vores 3-4-4.
+          Den eksisterende terminologi er bevaret, så spillerne ikke skal lære et nyt sprog.</li>
+        <li><strong>Kampdag:</strong> Depth chart-grafik med formationsdiagrammer for offense, defense og special teams.</li>
+        <li><strong>Filmanalyse:</strong> Regneark med spillog og tendensfaneblade til registrering og analyse af kampfilm.</li>
+        <li><strong>I gang:</strong> Et workflow fra kamera til klippede og taggede spil (down, distance,
+          vundet/tabt terræn, spiltype), som skal kunne overføres til Hudl, som klubben i forvejen bruger.
+          Det bygges i Claude Code.</li>
+      </ul>
+      <div class="tags"><span class="tag">Claude</span><span class="tag">Claude Code</span><span class="tag">Hudl</span><span class="tag">Excel</span></div>
+    </section>
+
+    <section id="bike">
+      <h2><span class="num">2</span>AI_bike_analyst – et AI-værktøj bygget fra bunden</h2>
+      <p class="context">Eget portfolioprojekt</p>
+      <p>Et analyseværktøj til mine egne cykeldata (ca. 68 ture). Fire af syv trin er færdige:
+        dataimport med kvalitetsmarkering, belastnings- og durability-mål, syv AI-analyseværktøjer
+        og et dashboard, hvor man kan stille spørgsmål til en AI-analytiker.</p>
+      <h3>De vigtigste erfaringer</h3>
+      <ul>
+        <li><strong>AI'en regner aldrig selv.</strong> Al matematik ligger i faste Python-funktioner, og AI'en
+          forklarer kun resultaterne. Det princip kom efter stresstests, hvor modellen opfandt tal og årsagsforklaringer.</li>
+        <li><strong>Usikkerhed vises åbent:</strong> Små datamængder markeres, og dashboardet viser AI'ens
+          værktøjskald og modellens kendte begrænsninger.</li>
+        <li><strong>Sammenligning af modeller:</strong> En lokal model og Claude API kørte side om side.
+          Den lokale model fejlede konsekvent på sammensatte spørgsmål, som Claude API klarede.</li>
+        <li><strong>Privatliv og dokumentation:</strong> GPS-data holdes ude af AI-delen, og README og
+          beslutningslog vægtes lige så højt som koden.</li>
+      </ul>
+      <div class="tags"><span class="tag">Python</span><span class="tag">DuckDB</span><span class="tag">Streamlit</span><span class="tag">Ollama</span><span class="tag">Claude API</span></div>
+    </section>
+
+    <section id="data">
+      <h2><span class="num">3</span>Dataanalyse af egen træning med Claude</h2>
+      <p class="context">Cykeltræning · data fra Strava, Garmin og Apple Health</p>
+      <p>Jeg bruger Claude til at analysere mine egne træningsdata og planlægge træningen ud fra dem:</p>
+      <ul>
+        <li><strong>Sammenligning af ture:</strong> En tur fra juli 2026 blev sammenlignet med en tilsvarende
+          rute fra maj 2025. Pulsen i forhold til watt var højere, også efter korrektion for kraftig vind ud fra
+          GPS-retningsdata: et reelt formtab, ikke et måleproblem.</li>
+        <li><strong>Træningsplan:</strong> Wattzoner og intervalpas er sat op ud fra mine data, og Garmin-urets
+          readiness-score og HRV bruges til at afgøre, hvor hårdt et pas skal være.</li>
+      </ul>
+      <div class="tags"><span class="tag">Claude</span><span class="tag">Strava</span><span class="tag">Garmin</span></div>
+    </section>
+
+  </div>
+</main>
+
+<footer id="kontakt">
+  <div class="wrap">
+    <strong>Anders Kirkemann Søby</strong> · Odense<br>
+    <a href="mailto:anderssoeby@gmail.com">anderssoeby@gmail.com</a> · +45&nbsp;2613&nbsp;9836
+  </div>
+</footer>
+
+</body>
+</html>
