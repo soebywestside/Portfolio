@@ -127,22 +127,22 @@ footer{border-top:6px solid var(--turf)}
    <div class="st"><b>Film</b><small>MP4 fra et automatisk kamera (Veo nu, senere et XbotGo Falcon)</small></div>
    <div class="st hot"><b>Klip</b><small>Snap og afslutning på hvert spil ud fra spillerfart; ét klip pr. spil</small></div>
    <div class="st hot"><b>Bane</b><small>Yardlinjer kortlagt; spillere placeret på banen; line of scrimmage</small></div>
-   <div class="st hot"><b>Serie</b><small>Down og distance ud fra LOS, kæderne og straffeflag</small></div>
+   <div class="st hot"><b>Serie</b><small>Down og distance ud fra LOS, chains og penalty flags</small></div>
    <div class="st"><b>Tag</b><small>Træneren bekræfter type, resultat og terræn; motoren udleder resten</small></div>
    <div class="st"><b>Hudl</b><small>CSV med Hudls egne kolonnenavne plus klippene</small></div>
   </div>
   <div class="two" style="margin-top:28px">
    <div>
     <h3>At finde snappet</h3>
-    <p>Spillerne står stille før snappet og bevæger sig alle på én gang på det. YOLO finder hver person 5 gange i sekundet; kameraets panorering og zoom fjernes med en similaritetstransformation tilpasset punkter i baggrunden; farten måles i kropshøjder pr. sekund, så zoom og afstand til kameraet ikke betyder noget. Et snap er et spring på mindst 0,45 i farten ved 80. percentil; spillet slutter, når den falder til ro igen. En anden detektor baseret på optisk flow fanger korte hændelser som en timeout og lægger dem på listen til hurtigt gennemsyn.</p>
+    <p>Spillerne står stille før snappet og bevæger sig alle på én gang på det. YOLO finder hver person 5 gange i sekundet; kameraets panorering og zoom fjernes med en similarity transform tilpasset punkter i baggrunden; farten måles i kropshøjder pr. sekund, så zoom og afstand til kameraet ikke betyder noget. Et snap er et spring på mindst 0,45 i farten ved 80. percentil; spillet slutter, når den falder til ro igen. En anden detektor baseret på optical flow fanger korte hændelser som en timeout og lægger dem på listen til hurtigt gennemsyn.</p>
     <h3>At aflæse banen</h3>
-    <p>Hvert billede registreres til et kalibreret referencebillede (SIFT + RANSAC-homografi), så de malede yardlinjer giver hver spiller en position på banen. De to hold skilles ad på trøjefarvens lysstyrke, og line of scrimmage er der, hvor de er tydeligst adskilt i det mest stillestående billede før snappet. På et stadion filmet med et panorerende kamera bliver alle 129 snap-billeder syet sammen til ét panorama, og yardlinjerne findes i det.</p>
+    <p>Hvert billede registreres til et kalibreret referencebillede (SIFT + RANSAC homography), så de malede yardlinjer giver hver spiller en position på banen. De to hold skilles ad på trøjefarvens lysstyrke, og line of scrimmage er der, hvor de er tydeligst adskilt i det mest stillestående billede før snappet. På et stadion filmet med et panorerende kamera bliver alle 129 snap-billeder syet sammen til ét panorama, og yardlinjerne findes i det.</p>
    </div>
    <div>
     <h3>At bruge det, dommerne bærer</h3>
-    <p>De orange kædepæle findes på farven og giver linjen til first down i hvert spil. Down-markøren, en lille orange markør i hovedhøjde på den fjerne sidelinje, ramte spillernes linje inden for 0,7 yd i 5 af 6 spil. En lille dommerklassifikator (20 af 20 fundet) viste, at umpiren altid står 5–7 yd på forsvarets side af bolden, hvilket giver et ekstra tjek af placeringen.</p>
+    <p>De orange chain poles findes på farven og giver line to gain i hvert spil. Down boxen, en lille orange markør i hovedhøjde på den fjerne sidelinje, ramte spillernes linje inden for 0,7 yd i 5 af 6 spil. En lille referee classifier (20 af 20 fundet) viste, at umpiren altid står 5–7 yd på forsvarets side af bolden, hvilket giver et ekstra tjek af placeringen.</p>
     <h3>Down og distance</h3>
-    <p>Serielogikken kører på de målte linjer: first down, når linjen passerer kæderne, og down spilles om, når et gult flag dukker op på græsset nær bolden. Hvilket hold der har bolden, aflæses af formationsdybden (forsvaret har safeties 8–12 yd dybt): 86–92 % pr. spil på tværs af to kampe, når boldbesiddelse udglattes over en drive.</p>
+    <p>Serielogikken kører på de målte linjer: first down, når linjen passerer chains, og down spilles om, når et gult flag dukker op på græsset nær bolden. Hvilket hold der har bolden, aflæses af formationsdybden (forsvaret har safeties 8–12 yd dybt): 86–92 % pr. spil på tværs af to kampe, når possession udglattes over en drive.</p>
    </div>
   </div>
  </div>
@@ -154,8 +154,8 @@ footer{border-top:6px solid var(--turf)}
   <div class="two">
    <div>
     <p>Træneren trykker én tast pr. spil (R for run, P for pass, K for kickoff ...), et tal for resultatet og terrænet. En regelmotor udleder ODK, quarter, serie, down, distance og yardlinje og holder dem korrekte, når en tidligere række rettes.</p>
-    <p>Med output fra klippeværktøjet indlæst springer videoen til tre sekunder før hvert snap, og drive-start og terræn kommer forudfyldt fra den målte line of scrimmage, mens kædernes down og distance vises som krydstjek. Et almindeligt løb bliver til R, Enter, Enter.</p>
-    <p>Når en rigtig Hudl-tagget kamp med 129 spil køres igennem motoren, genskabes alle spiltyper og 128 af 129 ODK-værdier med 25 manuelle input i alt: 19 drive-starter, 2 afgørelser af boldbesiddelse ved fumlede punts og 4 rettelser, hvor de oprindelige tags var inkonsistente.</p>
+    <p>Med output fra klippeværktøjet indlæst springer videoen til tre sekunder før hvert snap, og drive-start og terræn kommer forudfyldt fra den målte line of scrimmage, mens down og distance fra chains vises som krydstjek. Et almindeligt løb bliver til R, Enter, Enter.</p>
+    <p>Når en rigtig Hudl-tagget kamp med 129 spil køres igennem motoren, genskabes alle spiltyper og 128 af 129 ODK-værdier med 25 manuelle input i alt: 19 drive-starter, 2 possession-afgørelser ved fumbled punts og 4 rettelser, hvor de oprindelige tags var inkonsistente.</p>
     <p class="note">Skærmbillederne viser en opdigtet serie på seks spil, tastet ind til denne side, uden film indlæst. Værktøjets brugerflade er på engelsk.</p>
    </div>
    <div>
@@ -181,8 +181,8 @@ footer{border-top:6px solid var(--turf)}
     <tr><td data-l="Opgave">Distance</td><td data-l="Test">109 spil mod Hudl</td><td data-l="Resultat">84 % inden for 1,5 yd</td><td data-l="Status"><span class="tag y">Virker</span></td></tr>
     <tr><td data-l="Opgave">Offense eller defense</td><td data-l="Test">Trænet på én kamp, testet på den anden</td><td data-l="Resultat">86 % og 92 % pr. spil</td><td data-l="Status"><span class="tag p">Kun som hint</span></td></tr>
     <tr><td data-l="Opgave">Kunstgræs, malede tal</td><td data-l="Test">101 spil, ingen facit</td><td data-l="Resultat">81 aflæst; to metoder er enige inden for 0,5 yd i median</td><td data-l="Status"><span class="tag p">Ikke målt</span></td></tr>
-    <tr><td data-l="Opgave">Run eller pass</td><td data-l="Test">86–103 spil, krydsvalideret</td><td data-l="Resultat">Omkring 70 % (66 % i blok-krydsvalidering); tilfældighed giver 51 %</td><td data-l="Status"><span class="tag x">Ikke godt nok</span></td></tr>
-    <tr><td data-l="Opgave">Kick eller scrimmage-spil</td><td data-l="Test">Begge taggede kampe</td><td data-l="Resultat">Misser halvdelen af sparkene</td><td data-l="Status"><span class="tag x">Ikke brugbart</span></td></tr>
+    <tr><td data-l="Opgave">Run eller pass</td><td data-l="Test">86–103 spil, cross-validated</td><td data-l="Resultat">Omkring 70 % (66 % med block cross-validation); tilfældighed giver 51 %</td><td data-l="Status"><span class="tag x">Ikke godt nok</span></td></tr>
+    <tr><td data-l="Opgave">Kick eller scrimmage-spil</td><td data-l="Test">Begge taggede kampe</td><td data-l="Resultat">Misser halvdelen af kicks</td><td data-l="Status"><span class="tag x">Ikke brugbart</span></td></tr>
    </tbody>
   </table>
   </div>
@@ -212,12 +212,12 @@ footer{border-top:6px solid var(--turf)}
    <thead><tr><th>Problem</th><th>Løsning</th><th>Resultat</th></tr></thead>
    <tbody>
     <tr><td data-l="Problem">Veo-eksporter har et lydløst lydspor, så der er ingen fløjte at lytte efter.</td><td data-l="Løsning">Find snappet ud fra spillerfart i stedet; behold lydkoden til klubbens eget kamera.</td><td data-l="Resultat"><span class="tag y">Løst</span></td></tr>
-    <tr><td data-l="Problem">En timeout giver intet snap, så detektoren baseret på spillerfart missede den.</td><td data-l="Løsning">Kør en detektor baseret på optisk flow ved siden af, og læg dens ekstra hændelser på listen til gennemsyn.</td><td data-l="Resultat"><span class="tag y">Løst</span></td></tr>
-    <tr><td data-l="Problem">Dommernes striber er for fine på vidvinkelfilm til farveregler.</td><td data-l="Løsning">Beskriv hver person med en fortrænet billedmodel og træn en lille logistisk regression.</td><td data-l="Resultat"><span class="tag y">20 af 20 fundet</span></td></tr>
+    <tr><td data-l="Problem">En timeout giver intet snap, så detektoren baseret på spillerfart missede den.</td><td data-l="Løsning">Kør en detektor baseret på optical flow ved siden af, og læg dens ekstra hændelser på listen til gennemsyn.</td><td data-l="Resultat"><span class="tag y">Løst</span></td></tr>
+    <tr><td data-l="Problem">Dommernes striber er for fine på vidvinkelfilm til farveregler.</td><td data-l="Løsning">Beskriv hver person med en pretrained billedmodel og træn en lille logistic regression.</td><td data-l="Resultat"><span class="tag y">20 af 20 fundet</span></td></tr>
     <tr><td data-l="Problem">Hudl-klip fra et panorerende kamera har ikke én fælles referencevisning af banen.</td><td data-l="Løsning">Registrér alle 129 snap-billeder til hinanden, sy dem sammen til ét panorama, og find yardlinjerne der.</td><td data-l="Resultat"><span class="tag y">0,5 yd i median</span></td></tr>
-    <tr><td data-l="Problem">På kunstgræs reagerede malingsmasken på græssets tekstur, og omkring 15 % af billederne tog linjer på langs af sidelinjen for yardlinjer.</td><td data-l="Løsning">En malingsmaske specifik for kunstgræs; vælg yardlinjer ud fra den retning, de løber sammen i; kræv malede tal på hver tiende linje.</td><td data-l="Resultat"><span class="tag p">81 af 101 aflæst, ikke målt</span></td></tr>
-    <tr><td data-l="Problem">I ét spil stod down-markøren foran en kædepæl og smeltede sammen med den.</td><td data-l="Løsning">Fald tilbage på den nærmeste kædepæl inden for 2,5 yd.</td><td data-l="Resultat"><span class="tag p">Omkring 2 yd ved siden af der</span></td></tr>
-    <tr><td data-l="Problem">Én run-eller-pass-model scorede 95 %: en divergerende tilpasning gav NaN-værdier, der blev talt som rigtige.</td><td data-l="Løsning">Tjek hver model mod blandede labels og blok-krydsvalidering.</td><td data-l="Resultat"><span class="tag y">Fanget; reelt tal omkring 70 %</span></td></tr>
+    <tr><td data-l="Problem">På kunstgræs reagerede paint masken på græssets tekstur, og omkring 15 % af billederne tog linjer på langs af sidelinjen for yardlinjer.</td><td data-l="Løsning">En paint mask specifik for kunstgræs; vælg yardlinjer ud fra den retning, de løber sammen i; kræv malede tal på hver tiende linje.</td><td data-l="Resultat"><span class="tag p">81 af 101 aflæst, ikke målt</span></td></tr>
+    <tr><td data-l="Problem">I ét spil stod down boxen foran en chain pole og smeltede sammen med den.</td><td data-l="Løsning">Fald tilbage på den nærmeste chain pole inden for 2,5 yd.</td><td data-l="Resultat"><span class="tag p">Omkring 2 yd ved siden af der</span></td></tr>
+    <tr><td data-l="Problem">Én run-eller-pass-model scorede 95 %: en divergerende tilpasning gav NaN-værdier, der blev talt som rigtige.</td><td data-l="Løsning">Tjek hver model mod shuffled labels og block cross-validation.</td><td data-l="Resultat"><span class="tag y">Fanget; reelt tal omkring 70 %</span></td></tr>
     <tr><td data-l="Problem">Bolden er 5–8 pixels og sløret, så YOLOs boldklasse reagerede på kegler og hjelme.</td><td data-l="Løsning">Klassificér ud fra, hvordan hvert hold bevæger sig efter snappet; en finjusteret videomodel blev også prøvet (59 %).</td><td data-l="Resultat"><span class="tag x">Ikke løst; lagt på hylden</span></td></tr>
    </tbody>
   </table>
@@ -230,9 +230,9 @@ footer{border-top:6px solid var(--turf)}
   <div>
    <h2>Indsigter fra arbejdet</h2>
    <ul>
-    <li><b>Dommerne bærer målene.</b> Kædepælene giver linjen til first down i hvert spil, down-markøren viser placeringen, og umpiren står altid 5–7 yd på forsvarets side af bolden.</li>
+    <li><b>Dommerne bærer målene.</b> Chain poles giver line to gain i hvert spil, down boxen viser placeringen, og umpiren står altid 5–7 yd på forsvarets side af bolden.</li>
     <li><b>Mål i kropshøjder.</b> Fart i kropshøjder pr. sekund er uafhængig af zoom og afstand til kameraet, og det var det, der fik én snap-tærskel til at virke gennem en hel drive.</li>
-    <li><b>Spillets struktur slår generisk billedgenkendelse.</b> Billedtræk fra hele billedet ramte på tilfældighedsniveau på run eller pass; træk bygget på hold, angrebsretning og dybde nåede omkring 70 %.</li>
+    <li><b>Spillets struktur slår generisk billedgenkendelse.</b> Image features fra hele billedet ramte på tilfældighedsniveau på run eller pass; features bygget på hold, angrebsretning og dybde nåede omkring 70 %.</li>
     <li><b>Det meste af en spillog er regnestykker.</b> Ud fra type, resultat, terræn og drive-starter genopbyggede en regelmotor en rigtig spillog med 129 spil med 25 manuelle input.</li>
    </ul>
   </div>
@@ -240,7 +240,7 @@ footer{border-top:6px solid var(--turf)}
    <h2>Hvad jeg har lært</h2>
    <ul>
     <li>Få et fast facitsæt først: en håndmarkeret drive og en rigtig tagget kamp gjorde hver ændring målbar på sekunder.</li>
-    <li>Mistro et resultat, der ser for godt ud; blandede labels er et billigt tjek.</li>
+    <li>Mistro et resultat, der ser for godt ud; shuffled labels er et billigt tjek.</li>
     <li>Vælg det problem, optagelserne kan svare på. Yardlinjer og trøjer kan ses på vidvinkelfilm; bolden kan ikke.</li>
     <li>Hundrede labelede spil er ikke nok til en videomodel. Flere taggede kampe betyder mere end et større netværk.</li>
    </ul>
@@ -254,7 +254,7 @@ footer{border-top:6px solid var(--turf)}
    <h2>Bygget i dag</h2>
    <ul>
     <li>Klippeværktøj med gennemsynsside og eksport af klip</li>
-    <li>Detektion af line of scrimmage, kæder, down-markør og dommere</li>
+    <li>Detektion af line of scrimmage, chains, down box og dommere</li>
     <li>Down og distance fra film samt et hint om offense eller defense</li>
     <li>Tagging-værktøj med regelmotor, import fra klippeværktøjet og Hudl CSV-eksport</li>
    </ul>
@@ -264,7 +264,7 @@ footer{border-top:6px solid var(--turf)}
    <ul>
     <li>Finjustér gennemsynslisten for en hel kamp (141 kandidater er for mange)</li>
     <li>Kalibrér banen automatisk i stedet for i hånden for hver kameraposition</li>
-    <li>Aflæs scoreboard-grafikken og tallet på down-markøren på film i højere opløsning</li>
+    <li>Aflæs scoreboard-grafikken og tallet på down boxen på film i højere opløsning</li>
     <li>Prøv run eller pass igen, når flere af klubbens taggede kampe er eksporteret</li>
     <li>Bekræft, at Hudls import matcher rækker til klip efter rækkefølge</li>
    </ul>
