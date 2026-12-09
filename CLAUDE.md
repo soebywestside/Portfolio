@@ -1,0 +1,67 @@
+# Portfolio – Anders Kirkemann Søby
+
+Personal job-search portfolio, published with GitHub Pages at
+https://soebywestside.github.io/Portfolio/
+
+Static HTML only: no build step, no framework. Each page is one self-contained
+`index.html` (inline CSS, inline JS where needed). Pushing to `main` deploys the site.
+
+## Structure
+
+```
+index.html            Front page (Danish): hero with portrait, key figures, four project sections
+img/                  Photos for the front page (portrait.jpg, headcoach-field.jpg)
+badgers-film/         Case study: film tool for Odense Badgers (English)
+cycling-ai/           Case study: AI_bike_analyst (English), screenshots in cycling-ai/img/
+ref-clock/            Case study: Ref Clock Garmin referee app (English)
+```
+
+The front page links to each case study with a "Læs hele casen" button. Each case
+study links back with "← Back to portfolio" (`href="../"`) at the top and bottom.
+
+## Audience and purpose
+
+Sent with job applications in Danish sport: specialforbund, DIF/DGI/Team Danmark,
+municipal sport and health roles, and AI/digital roles in sport. The portfolio shows
+**AI use only**: how Anders uses Claude and builds AI and digital tools in practice.
+Do not add general CV content (education history, employment, board roles).
+
+## Content rules
+
+- **Accuracy first.** Never invent or inflate results, numbers or experience. Every
+  figure on the front page must come from a case study or from Anders himself. If a
+  tool is unfinished, say so (e.g. full-game snap detection still needs tuning;
+  Ref Clock has not been tested in a real game yet).
+- **Language:** front page in Danish; case studies stay in English for now (do not
+  translate unless asked). Mark links to case studies "(engelsk)".
+- **Wording:** "playbook", not "playbog".
+- **Contact:** email only (anderssoeby@gmail.com). Do **not** put a phone number on
+  the site.
+- **Photo credit:** game photos by Linding Productions must keep the credit, both in
+  the figure caption and in the footer.
+- **Privacy:** no game footage or identifiable players from other clubs; no personal
+  data such as body weight; GPS routes stay out.
+- Danish style: concrete and plain, no buzzwords or AI-sounding phrases.
+
+## Design
+
+Matches the three case studies.
+
+- Fonts: Barlow Condensed 700 for headings, Inter for body (Google Fonts).
+- Dark title band (`--night: #14171c`) with portrait and a row of four key figures.
+- One full-width band per project, alternating white and light grey, with a 6 px top
+  border in the project's accent colour:
+  - Odense Badgers: turf green `#1d6b3a`
+  - AI_bike_analyst: power red `#d8311f`
+  - Ref Clock: flag yellow `#f2c200` (use `#8a6d00` for yellow text on white)
+  - Data analysis: blue `#2f62d8`
+- Text beside image on desktop, stacked on phones (breakpoint around 820 px).
+- Supports light and dark mode via `light-dark()`.
+
+## Working conventions
+
+- Keep images small: resize photos to at most ~1600 px wide and compress (JPEG
+  quality ~82). Portrait is about 640 px wide.
+- After changes, check pages at desktop (~1200 px) and phone (~390 px) widths before
+  committing.
+- Commit messages in English, short and descriptive.
