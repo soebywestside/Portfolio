@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anders Kirkemann Søby · Portfolio</title>
-<meta name="description" content="Portfolio: AI og digitale værktøjer i praksis i idrætten – Anders Kirkemann Søby, cand.scient. i Idræt & Sundhed og cheftræner i Odense Badgers.">
+<title>Anders Kirkemann Søby · CV og portfolio</title>
+<meta name="description" content="CV og portfolio: Anders Kirkemann Søby, cand.scient. i Idræt & Sundhed (konkurrence- og eliteidræt) og cheftræner i Odense Badgers. Uddannelse, trænererfaring og AI-værktøjer i praksis i idrætten.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Hub page for three case studies: dark title band, one band per project,
-   each project marked with the accent colour of its own case study. */
+/* CV first (education, coaching and volunteer work, jobs, skills), then the
+   project hub: one band per project, each marked with the accent colour of
+   its own case study. */
 :root{color-scheme:light dark;
  --bg:light-dark(#ffffff,#0f1012);--ink:light-dark(#14161a,#e9ebee);--mute:light-dark(#555b65,#a3a9b3);
  --line:light-dark(#dfe2e6,#2a2e36);--panel:light-dark(#f3f4f6,#17191e);
@@ -70,6 +71,22 @@ li{margin-bottom:8px}
 .card h3{margin-top:0}
 .card p{margin:0;font-size:15px}
 
+/* CV */
+.cv{border-top:6px solid var(--ink)}
+.cvsec+.cvsec{margin-top:clamp(32px,4.5vw,56px)}
+.cvsec>h2{margin-bottom:14px}
+.item{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:2px 24px;padding:16px 0;border-top:1px solid var(--line)}
+.item:last-child{border-bottom:1px solid var(--line)}
+.when{font:700 19px/1.3 "Barlow Condensed",sans-serif;color:var(--mute);letter-spacing:.02em}
+.item h3{margin:0 0 2px}
+.org{color:var(--mute);font-size:15px;margin-bottom:8px}
+.item p:last-child,.item ul:last-child{margin-bottom:0}
+.roles{list-style:none;padding:0}
+.roles li{margin-bottom:4px}
+.roles b{font-weight:600}
+@media(max-width:620px){.item{grid-template-columns:minmax(0,1fr)}}
+.hero h2{color:#fff}
+
 .herogrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center}
 .portrait{display:block;width:clamp(200px,24vw,300px);height:auto;border-radius:8px;border-bottom:6px solid var(--turf);box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .banner{margin:0 0 28px}
@@ -89,14 +106,166 @@ footer a{color:#fff}
  <div class="wrap">
   <div class="herogrid">
   <div>
-  <p class="kicker">Portfolio</p>
+  <p class="kicker">CV og portfolio</p>
   <h1>Anders Kirkemann Søby</h1>
-  <p class="lede">Jeg bruger AI som et praktisk værktøj i foreningsarbejdet: til at tage noget af det tidskrævende forarbejde, så der bliver mere tid til træning og spillere. Samtidig har jeg selv bygget AI-værktøjer fra bunden og ved derfor, hvor det virker, og hvor det fejler.</p>
+  <p class="lede">Jeg er cand.scient. i Idræt &amp; Sundhed med specialisering i konkurrence- og eliteidræt og cheftræner for Odense Badgers' seniorhold. Min baggrund er træningsfysiologi og sportspsykologi, og jeg har erfaring fra trænerarbejde, bestyrelsesarbejde og projektledelse i idrætten.</p>
+  <p class="lede">Jeg bruger AI som et praktisk værktøj i foreningsarbejdet, så der bliver mere tid til træning og spillere. Jeg har også selv bygget AI-værktøjer fra bunden og ved derfor, hvor det virker, og hvor det fejler.</p>
   <p class="contact">cand.scient. i Idræt &amp; Sundhed (SDU) · Cheftræner, Odense Badgers<br>
    <a href="mailto:anderssoeby@gmail.com">anderssoeby@gmail.com</a> · Odense</p>
   </div>
   <img class="portrait" src="img/portrait.jpg" alt="Anders Kirkemann Søby i Odense Badgers Head Coach-trøje" width="640" height="806">
   </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Indhold">
+ <a href="#uddannelse">Uddannelse</a><a href="#frivilligt">Træner og frivilligt</a><a href="#erhverv">Erhvervserfaring</a><a href="#kompetencer">Kompetencer</a><a href="#projekter">AI-projekter</a><a href="#kontakt">Kontakt</a>
+</nav>
+
+<section class="band cv">
+ <div class="wrap">
+  <div class="cvsec" id="uddannelse">
+   <h2>Uddannelse</h2>
+   <div class="item">
+    <span class="when">2023–2025</span>
+    <div>
+     <h3>Cand.scient. i Idræt &amp; Sundhed</h3>
+     <p class="org">Syddansk Universitet · specialisering i konkurrence- og eliteidræt</p>
+     <p>Praktik hos Dansk Vægtløftnings-Forbund, hvor jeg arbejdede på en vægtløftningsspecifik ATK (aldersrelateret træningskoncept).</p>
+     <p><strong>Speciale:</strong> "Effekten af iskæmisk prækonditionering i form af akut passiv blood-flow restriktion (BFR) på løfteperformance (træk) hos danske elitevægtløftere". Et casestudie af effekten hos to vægtløftere før maksimale og submaksimale løft.</p>
+    </div>
+   </div>
+   <div class="item">
+    <span class="when">2018–2023</span>
+    <div>
+     <h3>Bachelor i Idræt &amp; Sundhed</h3>
+     <p class="org">Syddansk Universitet · centralfag: fysisk aktivitet, træning og sundhed</p>
+     <p>Træning, sundhedsfremme og projektarbejde med interventioner for forskellige målgrupper. Tilvalg i projektstyring i idræt og sundhed med praktik hos VK Kono som projektleder og ansvarlig for Danmarksmesterskaberne i vægtløftning 2022.</p>
+     <p><strong>Bachelorprojekt:</strong> "En kvalitativ undersøgelse af sub- og ikke-elite vægtløfteres oplevelser". Om forholdet mellem atlet og træner i og uden for konkurrence med fokus på psykologisk tryghed.</p>
+    </div>
+   </div>
+   <div class="item">
+    <span class="when">2012–2014</span>
+    <div>
+     <h3>Studentereksamen</h3>
+     <p class="org">HF-centeret Efterslægten</p>
+     <p>Frivillig i skolens café- og festudvalg.</p>
+    </div>
+   </div>
+  </div>
+
+  <div class="cvsec" id="frivilligt">
+   <h2>Trænererfaring og frivilligt arbejde</h2>
+   <div class="item">
+    <span class="when">2023–</span>
+    <div>
+     <h3>Odense Badgers BGIF</h3>
+     <p class="org">Amerikansk fodbold · seniorholdet</p>
+     <ul class="roles">
+      <li><b>Cheftræner</b>, 2025– (anden sæson). Leder en trænerstab på otte: fire trænere, en fysioterapeut og tre fysioterapeutstuderende.</li>
+      <li><b>Defensiv koordinator</b>, 2024-sæsonen</li>
+      <li><b>Positionstræner</b>, anden halvdel af 2023-sæsonen</li>
+     </ul>
+    </div>
+   </div>
+   <div class="item">
+    <span class="when">2022–2024</span>
+    <div>
+     <h3>Dansk Vægtløftnings-Forbund</h3>
+     <p class="org">Bestyrelsen</p>
+     <p>Bestyrelsesmedlem med hovedansvar for kommunikation fra maj 2022 til april 2024.</p>
+    </div>
+   </div>
+   <div class="item">
+    <span class="when">2021–</span>
+    <div>
+     <h3>VK Kono</h3>
+     <p class="org">Vægtløftning</p>
+     <ul class="roles">
+      <li><b>Stævnecoach</b> for klubbens løftere, fra lokale stævner til DM, 2022–</li>
+      <li><b>Bestyrelsessuppleant</b>, maj 2021 – juli 2022</li>
+      <li><b>Kontorhjælper</b>, juni 2021 – juli 2022</li>
+     </ul>
+    </div>
+   </div>
+   <div class="item">
+    <span class="when">2012–</span>
+    <div>
+     <h3>Hjemmeværnet</h3>
+     <p class="org">Infanterikompagni København</p>
+     <p>Frivillig siden 2012. Delingsfører for 2. deling fra august 2016 til august 2018.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <div class="cvsec" id="erhverv">
+   <h2>Erhvervserfaring</h2>
+   <div class="item">
+    <span class="when">2026</span>
+    <div>
+     <h3>Praktikant</h3>
+     <p class="org">Get2sport Odense, IF09 · marts–april 2026</p>
+     <p>Hjalp til i IF09's fodboldskole for børn i 1.–2. klasse: øvelser, introduktion til amerikansk fodbold og støtte til de frivillige trænere.</p>
+    </div>
+   </div>
+   <div class="item">
+    <span class="when">2013–2018</span>
+    <div>
+     <h3>Servicemedarbejder</h3>
+     <p class="org">INCO København</p>
+     <p>Kundebetjening samt pluk og pak af varer.</p>
+    </div>
+   </div>
+   <div class="item">
+    <span class="when">2012</span>
+    <div>
+     <h3>1. assistent</h3>
+     <p class="org">DøgnNetto</p>
+     <p>Åbne- og lukkeansvarlig. Varebestilling, kundebetjening og opfyldning.</p>
+    </div>
+   </div>
+   <div class="item">
+    <span class="when">2010–2011</span>
+    <div>
+     <h3>Værnepligtig</h3>
+     <p class="org">Den Kongelige Livgarde</p>
+     <p>Tre måneders værnepligtsuddannelse, en måneds vagtuddannelse og fire måneders vagttjeneste ved de kongelige slotte og palæer.</p>
+    </div>
+   </div>
+   <div class="item">
+    <span class="when">2006–2010</span>
+    <div>
+     <h3>Kassemedarbejder og servicemedarbejder</h3>
+     <p class="org">INCO Danmark</p>
+     <p>Kundebetjening og opfyldning af varer.</p>
+    </div>
+   </div>
+  </div>
+
+  <div class="cvsec" id="kompetencer">
+   <h2>Kompetencer</h2>
+   <div class="cards" style="--c:var(--ink)">
+    <div class="card"><h3>Coaching og talentudvikling</h3><p>Træning og udvikling af udøvere med afsæt i teori om talentudvikling og eliteidræt.</p></div>
+    <div class="card"><h3>Sportspsykologi</h3><p>Relationen mellem træner og atlet, psykologisk tryghed og motivation som grundlag for både præstation og trivsel.</p></div>
+    <div class="card"><h3>Ledelse af frivillige</h3><p>Leder en trænerstab på otte i Odense Badgers og var delingsfører i Hjemmeværnet.</p></div>
+    <div class="card"><h3>Projektledelse</h3><p>Planlægning og afvikling af projekter og arrangementer, bl.a. som ansvarlig for DM i vægtløftning 2022.</p></div>
+    <div class="card"><h3>Formidling og kommunikation</h3><p>Budskaber tilpasset forskellige målgrupper, bl.a. med hovedansvar for kommunikation i Dansk Vægtløftnings-Forbunds bestyrelse.</p></div>
+    <div class="card"><h3>AI og digitale værktøjer</h3><p>Claude, Claude Code, Python, Excel og Hudl. Se projekterne nedenfor.</p></div>
+    <div class="card"><h3>Sprog</h3><p>Dansk (modersmål) og engelsk (flydende).</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band hero" id="projekter">
+ <div class="wrap">
+  <p class="kicker">Udvalgte projekter</p>
+  <h2>AI og digitale værktøjer i praksis</h2>
+  <p class="lede">Fire eksempler på, hvordan jeg bruger Claude og selv bygger værktøjer: i foreningen, i egne projekter og i min egen træning.</p>
   <div class="figs">
    <div class="fg" style="--c:var(--turf)"><b>0,5 yd</b><span>median-afvigelse på line of scrimmage mod klubbens egne Hudl-data</span></div>
    <div class="fg" style="--c:var(--power)"><b>4 / 7</b><span>trin færdige i AI_bike_analyst, bygget på ca. 68 egne cykelture</span></div>
@@ -104,11 +273,7 @@ footer a{color:#fff}
    <div class="fg" style="--c:var(--z1)"><b>3</b><span>egne værktøjer bygget fra bunden: filmværktøj, AI-analytiker og dommer-app</span></div>
   </div>
  </div>
-</header>
-
-<nav class="nav" aria-label="Indhold">
- <a href="#badgers">Odense Badgers</a><a href="#bike">AI_bike_analyst</a><a href="#refclock">Ref Clock</a><a href="#data">Dataanalyse</a><a href="#kontakt">Kontakt</a>
-</nav>
+</section>
 
 <section class="band proj" id="badgers" style="--c:var(--turf)">
  <div class="wrap">

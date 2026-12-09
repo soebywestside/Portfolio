@@ -1,6 +1,6 @@
 # Portfolio – Anders Kirkemann Søby
 
-Personal job-search portfolio, published with GitHub Pages at
+Personal job-search CV and portfolio, published with GitHub Pages at
 https://soebywestside.github.io/Portfolio/
 
 Static HTML only: no build step, no framework. Each page is one self-contained
@@ -9,7 +9,9 @@ Static HTML only: no build step, no framework. Each page is one self-contained
 ## Structure
 
 ```
-index.html            Front page (Danish): hero with portrait, key figures, four project sections
+index.html            Front page (Danish): hero with portrait and profile, CV (education, coaching
+                      and volunteer work, jobs, skills), then project intro with key figures and
+                      four project sections
 img/                  Photos for the front page (portrait.jpg, headcoach-field.jpg)
 badgers-film/         Case study: film tool for Odense Badgers (English)
 cycling-ai/           Case study: AI_bike_analyst (English), screenshots in cycling-ai/img/
@@ -22,9 +24,12 @@ study links back with "← Back to portfolio" (`href="../"`) at the top and bott
 ## Audience and purpose
 
 Sent with job applications in Danish sport: specialforbund, DIF/DGI/Team Danmark,
-municipal sport and health roles, and AI/digital roles in sport. The portfolio shows
-**AI use only**: how Anders uses Claude and builds AI and digital tools in practice.
-Do not add general CV content (education history, employment, board roles).
+municipal sport and health roles, and AI/digital roles in sport. The site is both a CV
+and a portfolio: the CV comes first, then the projects showing how Anders uses Claude
+and builds AI and digital tools in practice.
+
+CV content comes from Anders's own CV (newest version: `Anders K Søby CV.pdf` in his
+Jobsøgning folder, outside this repo). Only use facts from there or from Anders himself.
 
 ## Content rules
 
@@ -47,8 +52,11 @@ Do not add general CV content (education history, employment, board roles).
 
 Matches the three case studies.
 
+- CV sections: rows with the dates in a left column (stacked on phones under ~620 px);
+  skills as cards. The CV bands use the ink colour as accent, not a project colour.
 - Fonts: Barlow Condensed 700 for headings, Inter for body (Google Fonts).
-- Dark title band (`--night: #14171c`) with portrait and a row of four key figures.
+- Dark title band (`--night: #14171c`) with portrait. A second dark band introduces the
+  projects with a row of four key figures.
 - One full-width band per project, alternating white and light grey, with a 6 px top
   border in the project's accent colour:
   - Odense Badgers: turf green `#1d6b3a`
