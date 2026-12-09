@@ -107,9 +107,9 @@ figcaption{font-size:15px;color:var(--mute);margin-top:8px;max-width:70ch}
 <section class="band" id="problem">
  <div class="wrap two">
   <div>
-   <h2>Tal en træner kan stole på, forklaret i et klart sprog</h2>
+   <h2>Tal en træner kan stole på, forklaret i klart sprog</h2>
    <p>Trænere på udviklingsniveau har sjældent en analytiker. De har en gratis platform som Intervals.icu, måske TrainingPeaks, og regneark. Dataene er der, men at gøre dem til en klar sætning om en rytter tager tid, som ingen har.</p>
-   <p>Sprogmodeller er gode til den sætning og dårlige til regnestykket bag den. Spurgt om træningsdata opfinder de forskelle, kombinerer tal til nye tal og leverer selvsikre fysiologiske forklaringer på tendenser, de aldrig har set på. For en træner, der skal træffe beslutninger om en ung rytter, er et flydende forkert svar værre end intet svar.</p>
+   <p>Sprogmodeller er gode til den sætning og dårlige til regnestykket bag den. Når de bliver spurgt om træningsdata, opfinder de forskelle, kombinerer tal til nye tal og leverer selvsikre fysiologiske forklaringer på tendenser, de aldrig har set på. For en træner, der skal træffe beslutninger om en ung rytter, er et flydende forkert svar værre end intet svar.</p>
   </div>
   <div>
    <p class="pull">Spørgsmålet, jeg ville besvare: Kan en sprogmodel blive nyttig til præstationsanalyse, hvis den aldrig får lov at regne noget ud?</p>
@@ -165,7 +165,7 @@ figcaption{font-size:15px;color:var(--mute);margin-top:8px;max-width:70ch}
   <div class="tbl"><table class="stack">
    <thead><tr><th>Fejltype</th><th>Hvad modellen gjorde</th><th>Rettelse</th></tr></thead>
    <tbody>
-    <tr><td>Opfundet forskel</td><td>Spurgt om, hvordan FTP udviklede sig over en sæson, svarede den lokale model <em>+51 W / +28 %</em>. Den reelle ændring var +101 W / +56 %.</td><td>Udviklingsværktøjet returnerer nu et færdigberegnet resumé af udviklingen. Med et korrekt tal at læse holdt modellen op med at opfinde et.</td></tr>
+    <tr><td>Opfundet forskel</td><td>Da den lokale model blev spurgt, hvordan FTP havde udviklet sig over en sæson, svarede den <em>+51 W / +28 %</em>. Den reelle ændring var +101 W / +56 %.</td><td>Udviklingsværktøjet returnerer nu et færdigberegnet resumé af udviklingen. Med et korrekt tal at læse holdt modellen op med at opfinde et.</td></tr>
     <tr><td>Kombinerede tal</td><td>Tog "37 ture brugt" og trak de 3 fravalgte ture fra en gang til og rapporterede <em>34 ture</em>.</td><td>En regel mod at udlede nye tal. Ved gentest udelod den antallet i stedet for at regne det om.</td></tr>
     <tr><td>Umulig procentsats</td><td>Kaldte et års ture for <em>"under 15 % af det samlede antal"</em>. Det ville kræve over 73 ture i en database med 68.</td><td>Bevis på, at rettelser alene i prompten har grænser, hvilket flyttede flere resumétal ind i værktøjerne.</td></tr>
     <tr><td>Opfundet årsag</td><td>Tilskrev et FTP-spring <em>"øget træningsmængde"</em> ud fra et værktøj, der slet ikke returnerer data om mængde.</td><td>En regel om at skelne mellem, hvad dataene viser, og hvorfor. Senere svar lød "Jeg kan bekræfte springet, men ikke sige hvorfor" og nævnte de data, der skulle til.</td></tr>
@@ -211,7 +211,7 @@ figcaption{font-size:15px;color:var(--mute);margin-top:8px;max-width:70ch}
   <ul class="learn">
    <li><b>Læg garantien i arkitekturen</b><span>En regel, modellen skal huske, svigter før eller siden. Et tal, den aldrig skal beregne, kan ikke beregnes forkert.</span></li>
    <li><b>Test med svar, du allerede kender</b><span>Hver fejl ovenfor blev fanget, fordi jeg kendte mine egne data. Det er det sikkerhedsnet, et værktøj til et hold skal have indbygget, ikke tage for givet.</span></li>
-   <li><b>Troværdigt er ikke det samme som korrekt</b><span>VAM-nullerne og de 54 %, der dukkede op for to forskellige år, så fine ud ved første øjekast. Enheder og sanity checks kommer før grafer.</span></li>
+   <li><b>Troværdigt er ikke det samme som korrekt</b><span>VAM-nullerne og de 54 %, der dukkede op for to forskellige år, så fine ud ved første øjekast. Enheder og et tjek af, om tallene giver mening, kommer før grafer.</span></li>
    <li><b>Små lokale modeller har et loft</b><span>At køre lokal model og API side om side gjorde grænsen målbar i stedet for anekdotisk.</span></li>
    <li><b>Flere instruktioner kan gøre det værre</b><span>Hver rettelse var begrundet i sig selv. Tilsammen genskabte de den fejl, de skulle rette.</span></li>
    <li><b>Kend markedet</b><span>Intervals.icu har haft kJ-baserede durability-kurver siden 2021, og Vekta betjener WorldTour-hold. Værdien her er at forstå, hvad disse værktøjer beregner, ikke at påstå at kunne erstatte dem.</span></li>
