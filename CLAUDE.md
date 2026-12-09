@@ -41,10 +41,13 @@ Jobsøgning folder, outside this repo). Only use facts from there or from Anders
   the English versions are in git history). If a word or expression has no natural,
   everyday Danish equivalent, keep the English one rather than inventing a Danish
   word. This covers American football terms (snap, line of scrimmage, down, run/pass,
-  play clock, chains, chain poles, down box, line to gain, possession, kicks, fumbled
-  punts) and technical terms (optical flow, similarity transform, homography, paint
+  play clock, chains, chain poles, down box, line to gain, fumbled punts) and
+  technical terms (optical flow, similarity transform, homography, paint
   mask, shuffled labels, cross-validation, image features, pretrained, logistic
-  regression). Never "kædepæl", "down-markør", "linjen til first down" and similar. Use Danish decimal commas (0,5 yd). Screenshots show the tools' English UI;
+  regression). Never "kædepæl", "down-markør", "linjen til first down" and similar.
+  Plain Danish words that the Danish IFAF rulebook also uses stay Danish
+  (boldbesiddelse, spark, straf, serie). Anders keeps "chains" and "chain poles" in
+  English even though the rulebook says "kæden". Use Danish decimal commas (0,5 yd). Screenshots show the tools' English UI;
   the captions say so. Back links read "← Tilbage til portfolio".
 - **Wording:** "playbook", not "playbog".
 - **Contact:** email only (anderssoeby@gmail.com). Do **not** put a phone number on
