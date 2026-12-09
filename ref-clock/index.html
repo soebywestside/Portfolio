@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ref Clock case study</title>
-<meta name="claude:search" content="Case study of a home-built Garmin watch app for American football officials: a 40/25 play clock, a game clock with quarters, the 35-point running clock and the two-minute warning, and score and timeouts. White page with a referee-stripe edge and flag-yellow accents, real simulator screens of the app on four watches at true relative size, control tables, before-and-after layout fixes, design principles and what is built versus planned.">
+<title>Ref Clock – case</title>
+<meta name="claude:search" content="Case om en hjemmebygget Garmin-urapp til dommere i amerikansk fodbold: 40/25 play clock, kampur med quarters, running clock ved 35 points forspring og two-minute warning samt score og timeouts. Hvid side med dommerstribet kant og flaggule accenter, rigtige simulatorskærme af appen på fire ure i korrekt indbyrdes størrelse, betjeningstabeller, layoutrettelser før og efter, designprincipper og hvad der er bygget kontra planlagt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -56,28 +56,28 @@ p{margin:0 0 12px;max-width:68ch}a{color:inherit}img{max-width:100%}
 <header class="band">
  <div class="wrap top">
   <div>
-  <a class="back" href="../">&larr; Back to portfolio</a>
-  <h1>A referee's watch app, from one play clock to 68 Garmin models</h1>
-  <p class="lede">No play clock app ran on the coach's new Garmin Venu X1, so he built one. A week later it had grown into Ref Clock: the 40/25 play clock, the official game clock with DAFF's senior rules built in, and score and timeouts, on one wrist, for touchscreen and button-only watches alike.</p>
-  <p class="by">Anders Søby, M.Sc. Sport Science and Health, Head Coach Odense Badgers.</p>
+  <a class="back" href="../">&larr; Tilbage til portfolio</a>
+  <h1>En dommer-app til uret, fra én play clock til 68 Garmin-modeller</h1>
+  <p class="lede">Ingen play clock-app kørte på mit nye Garmin Venu X1, så jeg byggede selv en. En uge senere var den vokset til Ref Clock: 40/25-sekunders play clock, det officielle kampur med DAFF's seniorregler indbygget og score og timeouts, alt sammen på ét håndled, til både ure med touchskærm og ure med kun knapper.</p>
+  <p class="by">Anders Søby, cand.scient. i Idræt &amp; Sundhed, cheftræner i Odense Badgers.</p>
   </div>
   <div class="figs">
-   <div class="fg"><b>68</b><span>Garmin watch models in one build</span></div>
-   <div class="fg"><b>2</b><span>buttons on the Venu X1 it was first built for</span></div>
-   <div class="fg"><b>4 / 3</b><span>screens checked in the simulator / layout fixes they led to</span></div>
-   <div class="fg"><b>6 days</b><span>from the first play clock to the referee app</span></div>
+   <div class="fg"><b>68</b><span>Garmin-urmodeller i ét build</span></div>
+   <div class="fg"><b>2</b><span>knapper på Venu X1, som den først blev bygget til</span></div>
+   <div class="fg"><b>4 / 3</b><span>skærme tjekket i simulatoren / layoutrettelser, de førte til</span></div>
+   <div class="fg"><b>6 dage</b><span>fra den første play clock til dommer-appen</span></div>
   </div>
  </div>
 </header>
-<section class="tray" aria-label="The game clock on four watches">
+<section class="tray" aria-label="Kampuret på fire ure">
  <div class="row">
-  <figure class="w a" style="margin:0"><img src="w255_game.png" alt="Forerunner 255S game clock: Q1, running clock flag, 11:59 stopped, home 36 away 0" width="218" height="218"><span><b>Forerunner 255S</b>218 px round, buttons</span></figure>
-  <figure class="w b" style="margin:0"><img src="f7s_game.png" alt="fenix 7S game clock: Q1, running clock flag, 12:00 stopped, home 36 away 0" width="240" height="240"><span><b>fēnix 7S</b>240 px round, touch + buttons</span></figure>
-  <figure class="w c" style="margin:0"><img src="ins_game.png" alt="Instinct 3 AMOLED game clock: Q1, running clock flag, 12:00 stopped, home 36 away 0" width="384" height="384"><span><b>Instinct 3 AMOLED 45 mm</b>390 px round, buttons</span></figure>
-  <figure class="w d sq" style="margin:0"><img src="sq2_game_after.png" alt="Venu Sq 2 game clock in the compact layout: Q1, running clock flag, 12:00 stopped, home 36 away 0" width="320" height="360"><span><b>Venu Sq 2</b>320 × 360 rectangle, touch</span></figure>
+  <figure class="w a" style="margin:0"><img src="w255_game.png" alt="Kampur på Forerunner 255S: Q1, running clock-markering, 11:59 stoppet, hjemme 36 ude 0" width="218" height="218"><span><b>Forerunner 255S</b>218 px rund, knapper</span></figure>
+  <figure class="w b" style="margin:0"><img src="f7s_game.png" alt="Kampur på fēnix 7S: Q1, running clock-markering, 12:00 stoppet, hjemme 36 ude 0" width="240" height="240"><span><b>fēnix 7S</b>240 px rund, touch + knapper</span></figure>
+  <figure class="w c" style="margin:0"><img src="ins_game.png" alt="Kampur på Instinct 3 AMOLED: Q1, running clock-markering, 12:00 stoppet, hjemme 36 ude 0" width="384" height="384"><span><b>Instinct 3 AMOLED 45 mm</b>390 px rund, knapper</span></figure>
+  <figure class="w d sq" style="margin:0"><img src="sq2_game_after.png" alt="Kampur på Venu Sq 2 i det kompakte layout: Q1, running clock-markering, 12:00 stoppet, hjemme 36 ude 0" width="320" height="360"><span><b>Venu Sq 2</b>320 × 360 rektangel, touch</span></figure>
  </div>
  <div class="ruler" aria-hidden="true"></div>
- <p class="cap">The game clock after six home touchdowns, so the running-clock flag is on: four watches in Garmin's Connect IQ simulator, shown at their true relative pixel sizes. The Venu X1 it started on is bigger again, 448 × 486.</p>
+ <p class="cap">Kampuret efter seks touchdowns til hjemmeholdet, så running clock-markeringen er tændt: fire ure i Garmins Connect IQ-simulator, vist i korrekt indbyrdes pixelstørrelse. Venu X1, som det hele startede på, er endnu større: 448 × 486. Appens skærme er på engelsk.</p>
 </section>
 
 <style>
@@ -99,29 +99,29 @@ th{font-weight:600;color:var(--mute);font-size:14px}
 ul{padding-left:20px;margin:0 0 12px;max-width:68ch}li{margin-bottom:6px}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;color:var(--mute);font-size:12px}}
 </style>
-<nav class="nav" aria-label="Sections"><a href="#problem">Problem</a><a href="#route">How it grew</a><a href="#controls">Controls</a><a href="#rules">Rules</a><a href="#testing">Testing</a><a href="#principles">Principles</a><a href="#misses">What went wrong</a><a href="#next">Next</a></nav>
+<nav class="nav" aria-label="Afsnit"><a href="#problem">Problem</a><a href="#route">Sådan voksede den</a><a href="#controls">Betjening</a><a href="#rules">Regler</a><a href="#testing">Test</a><a href="#principles">Principper</a><a href="#misses">Hvad gik galt</a><a href="#next">Næste skridt</a></nav>
 
 <section class="band" id="problem">
  <div class="wrap two">
   <div>
-   <h2>On the field, the referee is the clock</h2>
-   <p>In DAFF's 11-man senior games some clubs have a stadium clock, but the official game clock is always the one the referee keeps. On top of that run the 40 and 25-second play clocks, the timeouts and the score, with a flag in one hand and the game moving.</p>
-   <p>Play clock apps exist for Garmin watches, but none supported the Venu X1, a newer watch with a rectangular touchscreen and only two buttons. So the first goal was small: a 40/25 play clock for one watch. Once it worked, the rest of the officials' timing followed.</p>
-   <p>The app had to be usable blind, mid-play, and safe against a sleeve brushing the screen.</p>
+   <h2>På banen er dommeren uret</h2>
+   <p>I DAFF's seniorkampe for 11-mandshold har nogle klubber et stadionur, men det officielle kampur er altid det, dommeren holder. Oven i det kører play clocks på 40 og 25 sekunder, timeouts og scoren, med et flag i den ene hånd og spillet i gang.</p>
+   <p>Der findes play clock-apps til Garmin-ure, men ingen understøttede Venu X1, et nyere ur med rektangulær touchskærm og kun to knapper. Det første mål var derfor lille: en 40/25 play clock til ét ur. Da den virkede, fulgte resten af dommernes tidtagning efter.</p>
+   <p>Appen skulle kunne bruges uden at kigge, midt i et spil, og være sikker mod, at et ærme strejfer skærmen.</p>
   </div>
   <div class="scroll">
    <table class="stack">
-    <thead><tr><th>What the officials time</th><th>Rule in the app</th></tr></thead>
+    <thead><tr><th>Hvad dommerne tager tid på</th><th>Regel i appen</th></tr></thead>
     <tbody>
-     <tr><td>Play clock</td><td>40 or 25 seconds, restarted with one touch or button</td></tr>
-     <tr><td>Game clock</td><td>12-minute quarters (8 to 15 for other formats)</td></tr>
-     <tr><td>Running clock</td><td>Flagged when one team leads by 35 or more, cleared when the lead drops below 35</td></tr>
-     <tr><td>Two-minute warning</td><td>Q2 and Q4 at 2:00, also under running clock; the clock keeps running to the end of the play</td></tr>
-     <tr><td>Timeouts</td><td>3 per team per half, reset at halftime, none carried over</td></tr>
-     <tr><td>Score</td><td>TD +6, PAT +1, 2-pt +2, FG +3, safety +2, with undo</td></tr>
+     <tr><td>Play clock</td><td>40 eller 25 sekunder, genstartet med ét tryk på skærm eller knap</td></tr>
+     <tr><td>Kampur</td><td>Quarters på 12 minutter (8–15 til andre formater)</td></tr>
+     <tr><td>Running clock</td><td>Markeres, når et hold fører med 35 eller mere, og fjernes, når forspringet falder under 35</td></tr>
+     <tr><td>Two-minute warning</td><td>I Q2 og Q4 ved 2:00, også under running clock; uret kører videre til spillet er slut</td></tr>
+     <tr><td>Timeouts</td><td>3 pr. hold pr. halvleg, nulstilles ved pausen, ingen overføres</td></tr>
+     <tr><td>Score</td><td>TD +6, PAT +1, 2-pt +2, FG +3, safety +2, med fortryd</td></tr>
     </tbody>
    </table>
-   <p class="note" style="margin-top:8px">Rules as used in DAFF 11-man senior games, from the coach's own experience. Downs and overtime are left out on purpose for now.</p>
+   <p class="note" style="margin-top:8px">Regler som brugt i DAFF's seniorkampe for 11-mandshold, ud fra min egen erfaring. Downs og overtid er bevidst udeladt indtil videre.</p>
   </div>
  </div>
 </section>
@@ -138,15 +138,15 @@ ul{padding-left:20px;margin:0 0 12px;max-width:68ch}li{margin-bottom:6px}
 </style>
 <section class="band alt" id="route">
  <div class="wrap">
-  <h2>Six versions in six days, each driven by a real constraint</h2>
-  <p>Written in Monkey C with Garmin's Connect IQ SDK and VS Code, with Claude as coding partner. The coach set the rules and the controls; every change came from trying it on the watch or in the simulator.</p>
+  <h2>Seks versioner på seks dage, hver drevet af en reel begrænsning</h2>
+  <p>Skrevet i Monkey C med Garmins Connect IQ SDK og VS Code, med Claude som kodepartner. Jeg fastlagde reglerne og betjeningen; hver ændring kom af at prøve den på uret eller i simulatoren.</p>
   <div class="route">
-   <div class="st"><b>Play clock</b><small>START = 40 s, a touch button = 25 s, BACK = reset</small></div>
-   <div class="st"><b>BACK = 25</b><small>Two physical buttons for the two clocks, easier to manage</small></div>
-   <div class="st hot"><b>Two touch fields</b><small>Top half 40, bottom half 25, START resets; BACK freed</small></div>
-   <div class="st hot"><b>Ref Clock</b><small>Home screen with play clock, game clock and score modes; swipe to the score page</small></div>
-   <div class="st"><b>68 models</b><small>Button controls for watches without touch; layouts that scale</small></div>
-   <div class="st hot"><b>Simulator round</b><small>Four odd-sized screens checked; three fixes</small></div>
+   <div class="st"><b>Play clock</b><small>START = 40 s, en touchknap = 25 s, BACK = nulstil</small></div>
+   <div class="st"><b>BACK = 25</b><small>To fysiske knapper til de to ure, nemmere at håndtere</small></div>
+   <div class="st hot"><b>To touchfelter</b><small>Øverste halvdel 40, nederste halvdel 25, START nulstiller; BACK frigjort</small></div>
+   <div class="st hot"><b>Ref Clock</b><small>Startskærm med play clock, kampur og score; swipe til scoresiden</small></div>
+   <div class="st"><b>68 modeller</b><small>Knapbetjening til ure uden touch; layouts der skalerer</small></div>
+   <div class="st hot"><b>Simulatorrunde</b><small>Fire skærme i usædvanlige størrelser tjekket; tre rettelser</small></div>
   </div>
  </div>
 </section>
@@ -161,28 +161,28 @@ ul{padding-left:20px;margin:0 0 12px;max-width:68ch}li{margin-bottom:6px}
 <section class="band" id="controls">
  <div class="wrap two">
   <div>
-   <h2>One scheme for touch, one for buttons, the same jobs</h2>
-   <p>The game clock, the most time-critical control, always sits on the START button, so it works without looking, from any page. Touch watches swipe between the clock and the score page; button-only watches use UP and DOWN.</p>
+   <h2>Én betjening til touch, én til knapper, de samme opgaver</h2>
+   <p>Kampuret, den mest tidskritiske funktion, ligger altid på START-knappen, så det kan betjenes uden at kigge, fra enhver side. Ure med touch swiper mellem uret og scoresiden; ure med kun knapper bruger UP og DOWN.</p>
    <div class="scroll">
     <table class="stack">
-     <thead><tr><th>Job</th><th>Touch watches</th><th>Button watches</th></tr></thead>
+     <thead><tr><th>Opgave</th><th>Ure med touch</th><th>Ure med knapper</th></tr></thead>
      <tbody>
-      <tr><td>Start 40 / 25 s</td><td>Tap top / bottom half</td><td>UP / DOWN</td></tr>
-      <tr><td>Reset play clock</td><td>START</td><td>START</td></tr>
-      <tr><td>Start or stop game clock</td><td>START, also from the score page</td><td>START, also from the score page</td></tr>
-      <tr><td>Score page</td><td>Swipe up; swipe down to go back</td><td>DOWN on the game clock; UP to go back</td></tr>
-      <tr><td>Score or timeout</td><td>Tap the team, pick from the menu</td><td>DOWN, pick HOME or AWAY, then the menu</td></tr>
-      <tr><td>Edit clock and quarter</td><td>Hold the screen (clock stopped)</td><td>Hold UP (clock stopped)</td></tr>
-      <tr><td>Leave a mode</td><td colspan="2">BACK, ignored while that mode's clock is running</td></tr>
+      <tr><td>Start 40 / 25 s</td><td>Tryk på øverste / nederste halvdel</td><td>UP / DOWN</td></tr>
+      <tr><td>Nulstil play clock</td><td>START</td><td>START</td></tr>
+      <tr><td>Start eller stop kampuret</td><td>START, også fra scoresiden</td><td>START, også fra scoresiden</td></tr>
+      <tr><td>Scoreside</td><td>Swipe op; swipe ned for at gå tilbage</td><td>DOWN på kampuret; UP for at gå tilbage</td></tr>
+      <tr><td>Score eller timeout</td><td>Tryk på holdet, vælg i menuen</td><td>DOWN, vælg HOME eller AWAY, derefter menuen</td></tr>
+      <tr><td>Ret ur og quarter</td><td>Hold på skærmen (uret stoppet)</td><td>Hold UP (uret stoppet)</td></tr>
+      <tr><td>Forlad en funktion</td><td colspan="2">BACK, ignoreres mens funktionens ur kører</td></tr>
      </tbody>
     </table>
    </div>
   </div>
   <div class="pair">
-   <figure class="shot"><img src="ins_score.png" alt="Instinct 3 AMOLED score page: HOME 36, AWAY 0, three timeout dots each, hint UP back DOWN score" width="192" height="192"><figcaption>Score page on a button watch</figcaption></figure>
-   <figure class="shot"><img src="f7s_edit.png" alt="fenix 7S edit clock screen with minus and plus beside Q1, 12:00 and buttons -10, -1, +1, +10" width="192" height="192"><figcaption>Editing the clock on a touch watch</figcaption></figure>
-   <figure class="shot sq"><img src="sq2_play.png" alt="Venu Sq 2 play clock at rest: a dim 40 above a line and a dim 25 below" width="171" height="192"><figcaption>Play clock at rest: tap where the number is</figcaption></figure>
-   <figure class="shot"><img src="w255_edit_after.png" alt="Forerunner 255S edit clock screen: Step 10 sec, UP plus DOWN minus, START next step" width="192" height="192"><figcaption>Editing the clock with buttons</figcaption></figure>
+   <figure class="shot"><img src="ins_score.png" alt="Scoreside på Instinct 3 AMOLED: HOME 36, AWAY 0, tre timeout-prikker hver, hjælpetekst UP tilbage DOWN score" width="192" height="192"><figcaption>Scoresiden på et ur med knapper</figcaption></figure>
+   <figure class="shot"><img src="f7s_edit.png" alt="Skærm til at rette uret på fēnix 7S med minus og plus ved Q1, 12:00 og knapperne -10, -1, +1, +10" width="192" height="192"><figcaption>Uret rettes på et ur med touch</figcaption></figure>
+   <figure class="shot sq"><img src="sq2_play.png" alt="Play clock i hvile på Venu Sq 2: et dæmpet 40 over en streg og et dæmpet 25 under" width="171" height="192"><figcaption>Play clock i hvile: tryk, hvor tallet står</figcaption></figure>
+   <figure class="shot"><img src="w255_edit_after.png" alt="Skærm til at rette uret på Forerunner 255S: Step 10 sec, UP plus DOWN minus, START næste trin" width="192" height="192"><figcaption>Uret rettes med knapper</figcaption></figure>
   </div>
  </div>
 </section>
@@ -190,60 +190,60 @@ ul{padding-left:20px;margin:0 0 12px;max-width:68ch}li{margin-bottom:6px}
 <section class="band alt" id="rules">
  <div class="wrap two">
   <div>
-   <h2>The app keeps the rules, the official keeps the clock</h2>
-   <p>Everything in the left column happens by itself, in the background, whichever page is showing. None of it starts or stops the clock: the app flags, the official decides.</p>
+   <h2>Appen holder styr på reglerne, dommeren styrer uret</h2>
+   <p>Alt i venstre kolonne sker af sig selv i baggrunden, uanset hvilken side der vises. Intet af det starter eller stopper uret: appen markerer, dommeren beslutter.</p>
    <ul>
-    <li><b>Running clock.</b> The flag appears the moment a score makes the lead 35 or more, and goes when the lead drops below 35.</li>
-    <li><b>Two-minute warning.</b> In Q2 and Q4 the watch buzzes at 2:00 and shows the warning until the clock is next started.</li>
-    <li><b>Quarter end.</b> The clock stops at 0:00; START loads the next quarter. After Q2 the timeouts reset; after Q4 it shows FINAL.</li>
-    <li><b>Never lose a game.</b> Clock, score, timeouts and the undo history are saved after every change. If the app closes with the clock running, it catches up from the watch's wall clock on reopening.</li>
+    <li><b>Running clock.</b> Markeringen dukker op, i det øjeblik en score gør forspringet 35 eller mere, og forsvinder, når forspringet falder under 35.</li>
+    <li><b>Two-minute warning.</b> I Q2 og Q4 vibrerer uret ved 2:00 og viser advarslen, til uret startes næste gang.</li>
+    <li><b>Quarter slut.</b> Uret stopper ved 0:00; START indlæser næste quarter. Efter Q2 nulstilles timeouts; efter Q4 vises FINAL.</li>
+    <li><b>Mist aldrig en kamp.</b> Ur, score, timeouts og fortryd-historikken gemmes efter hver ændring. Lukker appen, mens uret kører, indhenter den tiden fra urets klokkeslæt, når den åbnes igen.</li>
    </ul>
   </div>
   <div>
-   <h3>Feel it, without looking</h3>
+   <h3>Mærk det uden at kigge</h3>
    <div class="scroll">
     <table class="stack">
-     <thead><tr><th>Event</th><th>Vibration</th></tr></thead>
+     <thead><tr><th>Hændelse</th><th>Vibration</th></tr></thead>
      <tbody>
-      <tr><td>Play clock at 10 s</td><td>One medium buzz</td></tr>
-      <tr><td>Play clock 5 to 1</td><td>A short pulse every second</td></tr>
-      <tr><td>Play clock at 0</td><td>One long buzz</td></tr>
-      <tr><td>Game clock start / stop</td><td>One short / two short</td></tr>
-      <tr><td>Two-minute warning</td><td>Two medium buzzes</td></tr>
-      <tr><td>Quarter end</td><td>Three long buzzes</td></tr>
-      <tr><td>Running clock on or off</td><td>Three short buzzes</td></tr>
-      <tr><td>Timeout with none left</td><td>Two very short, refused</td></tr>
+      <tr><td>Play clock ved 10 s</td><td>Én mellemlang vibration</td></tr>
+      <tr><td>Play clock 5 til 1</td><td>Et kort puls hvert sekund</td></tr>
+      <tr><td>Play clock ved 0</td><td>Én lang vibration</td></tr>
+      <tr><td>Kampur start / stop</td><td>Én kort / to korte</td></tr>
+      <tr><td>Two-minute warning</td><td>To mellemlange vibrationer</td></tr>
+      <tr><td>Quarter slut</td><td>Tre lange vibrationer</td></tr>
+      <tr><td>Running clock til eller fra</td><td>Tre korte vibrationer</td></tr>
+      <tr><td>Timeout uden flere tilbage</td><td>To meget korte, afvist</td></tr>
      </tbody>
     </table>
    </div>
-   <p class="note" style="margin-top:8px">Play clock digits also turn yellow from 10 seconds and red from 5.</p>
+   <p class="note" style="margin-top:8px">Play clockens tal bliver også gule fra 10 sekunder og røde fra 5.</p>
   </div>
  </div>
 </section>
 
 <section class="band" id="testing">
  <div class="wrap">
-  <h2>Tested on the oddest screens first</h2>
-  <p>Rather than every model, four were picked for risk: the smallest round screen, a small colour-limited one, an AMOLED Instinct with its own font, and the small rectangular Venu Sq 2. Each got the same three-minute run: play clock, game clock, six touchdowns for the running-clock flag, score page and clock editing.</p>
+  <h2>Testet på de mest usædvanlige skærme først</h2>
+  <p>I stedet for alle modeller blev fire udvalgt efter risiko: den mindste runde skærm, en lille skærm med få farver, en AMOLED Instinct med sin egen skrifttype og den lille rektangulære Venu Sq 2. Hver fik den samme gennemgang på tre minutter: play clock, kampur, seks touchdowns for at udløse running clock-markeringen, scoreside og retning af uret.</p>
   <div class="two" style="margin-top:18px">
    <div class="scroll">
     <table class="stack">
-     <thead><tr><th>Watch</th><th>Found</th><th>Status</th></tr></thead>
+     <thead><tr><th>Ur</th><th>Fundet</th><th>Status</th></tr></thead>
      <tbody>
-      <tr><td>Forerunner 255S</td><td>No way back from the score page with buttons; two hint lines cut off at the round edge</td><td><span class="tag y">Fixed</span></td></tr>
-      <tr><td>fēnix 7S</td><td>All screens fit</td><td><span class="tag y">Passed</span></td></tr>
-      <tr><td>Instinct 3 AMOLED 45 mm</td><td>All screens fit; thinner system font, still clear</td><td><span class="tag y">Passed</span></td></tr>
-      <tr><td>Venu Sq 2</td><td>Labels, scores and timeout dots overlapped on the game clock</td><td><span class="tag y">Fixed</span></td></tr>
-      <tr><td>Venu X1</td><td>Play Clock installed and running on the coach's own watch</td><td><span class="tag p">Game test next</span></td></tr>
+      <tr><td>Forerunner 255S</td><td>Ingen vej tilbage fra scoresiden med knapper; to linjer hjælpetekst skåret af ved den runde kant</td><td><span class="tag y">Rettet</span></td></tr>
+      <tr><td>fēnix 7S</td><td>Alle skærme passer</td><td><span class="tag y">Bestået</span></td></tr>
+      <tr><td>Instinct 3 AMOLED 45 mm</td><td>Alle skærme passer; tyndere systemskrift, stadig tydelig</td><td><span class="tag y">Bestået</span></td></tr>
+      <tr><td>Venu Sq 2</td><td>Tekster, score og timeout-prikker overlappede på kampuret</td><td><span class="tag y">Rettet</span></td></tr>
+      <tr><td>Venu X1</td><td>Play Clock installeret og kørende på mit eget ur</td><td><span class="tag p">Kamptest næste</span></td></tr>
      </tbody>
     </table>
    </div>
    <div>
     <div class="pair">
-     <figure class="shot"><img src="w255_score_before.png" alt="Before: Forerunner 255S score page with hint text cut off at both edges" width="180" height="180"><figcaption>255S before: hint cut off</figcaption></figure>
-     <figure class="shot"><img src="w255_score_after.png" alt="After: Forerunner 255S score page with the shorter hint UP back DOWN score" width="180" height="180"><figcaption>After: shorter, moved in</figcaption></figure>
-     <figure class="shot sq"><img src="sq2_game_before.png" alt="Before: Venu Sq 2 game clock with labels and timeout dots overlapping the scores" width="160" height="180"><figcaption>Sq 2 before: rows overlap</figcaption></figure>
-     <figure class="shot sq"><img src="sq2_game_after.png" alt="After: Venu Sq 2 game clock in the compact layout with even spacing" width="160" height="180"><figcaption>After: stacked by font height</figcaption></figure>
+     <figure class="shot"><img src="w255_score_before.png" alt="Før: scoreside på Forerunner 255S med hjælpetekst skåret af i begge sider" width="180" height="180"><figcaption>255S før: hjælpetekst skåret af</figcaption></figure>
+     <figure class="shot"><img src="w255_score_after.png" alt="Efter: scoreside på Forerunner 255S med den kortere hjælpetekst UP tilbage DOWN score" width="180" height="180"><figcaption>Efter: kortere og rykket ind</figcaption></figure>
+     <figure class="shot sq"><img src="sq2_game_before.png" alt="Før: kampur på Venu Sq 2, hvor tekster og timeout-prikker overlapper scoren" width="160" height="180"><figcaption>Sq 2 før: rækker overlapper</figcaption></figure>
+     <figure class="shot sq"><img src="sq2_game_after.png" alt="Efter: kampur på Venu Sq 2 i det kompakte layout med jævn afstand" width="160" height="180"><figcaption>Efter: stablet efter skrifthøjde</figcaption></figure>
     </div>
    </div>
   </div>
@@ -257,33 +257,33 @@ ul{padding-left:20px;margin:0 0 12px;max-width:68ch}li{margin-bottom:6px}
 </style>
 <section class="band alt" id="principles">
  <div class="wrap">
-  <h2>Design principles behind the decisions</h2>
+  <h2>Designprincipperne bag beslutningerne</h2>
   <div class="cards">
-   <div class="card"><h3>Flag, never decide</h3><p>The running clock and the two-minute warning are reminders. The clock keeps running to the end of the play and the official stops it, as on the field.</p></div>
-   <div class="card"><h3>A button for what can't wait</h3><p>Starting and stopping the game clock is on START everywhere, so it works blind with a flag in hand. Rarer actions are one menu away.</p></div>
-   <div class="card"><h3>A brushed screen changes nothing</h3><p>Taps on the game clock do nothing, a swipe only changes page, BACK is ignored while a clock runs, and the clock can only be edited while stopped.</p></div>
-   <div class="card"><h3>Time from the clock, not from ticks</h3><p>Remaining time is worked out from the watch's system clock, so it never drifts, and it catches up correctly after the app is reopened.</p></div>
-   <div class="card"><h3>Save everything, undo the last thing</h3><p>Every change is saved at once. Undo takes back the last score or timeout and the menu says which; a new game asks first.</p></div>
-   <div class="card"><h3>Lay out from the screen, not one watch</h3><p>Positions are fractions of the screen, and small rectangles stack their rows from the fonts' real heights, so one build fits 218 to 486 pixels.</p></div>
+   <div class="card"><h3>Markér, beslut aldrig</h3><p>Running clock og two-minute warning er påmindelser. Uret kører videre til spillet er slut, og dommeren stopper det, som på banen.</p></div>
+   <div class="card"><h3>En knap til det, der ikke kan vente</h3><p>Start og stop af kampuret ligger på START overalt, så det kan betjenes blindt med et flag i hånden. Sjældnere handlinger er én menu væk.</p></div>
+   <div class="card"><h3>Et strejf af skærmen ændrer intet</h3><p>Tryk på kampuret gør ingenting, et swipe skifter kun side, BACK ignoreres, mens et ur kører, og uret kan kun rettes, når det er stoppet.</p></div>
+   <div class="card"><h3>Tid fra uret, ikke fra tællere</h3><p>Den resterende tid regnes ud fra urets systemur, så den aldrig driver, og den indhenter korrekt, når appen åbnes igen.</p></div>
+   <div class="card"><h3>Gem alt, fortryd det seneste</h3><p>Hver ændring gemmes med det samme. Fortryd tager den seneste score eller timeout tilbage, og menuen siger hvilken; en ny kamp spørger først.</p></div>
+   <div class="card"><h3>Layout ud fra skærmen, ikke ét ur</h3><p>Placeringer er brøkdele af skærmen, og små rektangler stabler deres rækker ud fra skrifttypernes reelle højde, så ét build passer fra 218 til 486 pixels.</p></div>
   </div>
  </div>
 </section>
 
 <section class="band" id="misses">
  <div class="wrap">
-  <h2>What went wrong, and the fix for each</h2>
+  <h2>Hvad gik galt, og hvordan det blev løst</h2>
   <div class="scroll">
   <table class="stack">
-   <thead><tr><th>Problem</th><th>Fix</th><th>Outcome</th></tr></thead>
+   <thead><tr><th>Problem</th><th>Løsning</th><th>Resultat</th></tr></thead>
    <tbody>
-    <tr><td>Notifications could pop up over the clock mid-game, and Connect IQ gives apps no way to block them.</td><td>Turn on Do Not Disturb before kickoff; the app's own vibrations still come through.</td><td><span class="tag p">Workaround</span></td></tr>
-    <tr><td>The launcher icon was 70 × 70; the Venu X1 wants 65 × 65.</td><td>Redrawn at 65; other models scale it automatically.</td><td><span class="tag y">Fixed</span></td></tr>
-    <tr><td>"Invalid device id: enduro2" stopped the build.</td><td>The Enduro 2 shares the fēnix 7X id, which was already in the list.</td><td><span class="tag y">Fixed</span></td></tr>
-    <tr><td>The Approach S72 43 mm id was not recognised by the installed SDK.</td><td>Removed; device ids are now picked in the SDK's product editor, not typed.</td><td><span class="tag x">Dropped</span></td></tr>
-    <tr><td>On button watches UP and DOWN both opened team menus, leaving no way back from the score page.</td><td>UP goes back to the clock; DOWN opens a HOME/AWAY picker first.</td><td><span class="tag y">Fixed</span></td></tr>
-    <tr><td>Hint lines ran past the edge of the 218-pixel round screen.</td><td>Shorter text, moved in from the edge.</td><td><span class="tag y">Fixed</span></td></tr>
-    <tr><td>On the Venu Sq 2 the system fonts are large for the screen, so rows overlapped.</td><td>A compact layout for small rectangles only, stacked from real font heights, with the big digits stepping down a size if needed.</td><td><span class="tag y">Fixed</span></td></tr>
-    <tr><td>Black-and-white Instinct screens can't show yellow or red, and grey disappears.</td><td>Left out of this build; a black-and-white mode is planned.</td><td><span class="tag p">Planned</span></td></tr>
+    <tr><td>Notifikationer kunne dukke op over uret midt i kampen, og Connect IQ giver ikke apps mulighed for at blokere dem.</td><td>Slå Forstyr ikke til før kickoff; appens egne vibrationer kommer stadig igennem.</td><td><span class="tag p">Omgåelse</span></td></tr>
+    <tr><td>App-ikonet var 70 × 70; Venu X1 kræver 65 × 65.</td><td>Tegnet om i 65; andre modeller skalerer det automatisk.</td><td><span class="tag y">Rettet</span></td></tr>
+    <tr><td>"Invalid device id: enduro2" stoppede buildet.</td><td>Enduro 2 deler id med fēnix 7X, som allerede var på listen.</td><td><span class="tag y">Rettet</span></td></tr>
+    <tr><td>Id'et for Approach S72 43 mm blev ikke genkendt af den installerede SDK.</td><td>Fjernet; enheds-id'er vælges nu i SDK'ens produkteditor i stedet for at blive tastet.</td><td><span class="tag x">Droppet</span></td></tr>
+    <tr><td>På ure med knapper åbnede både UP og DOWN holdmenuer, så der ikke var nogen vej tilbage fra scoresiden.</td><td>UP går tilbage til uret; DOWN åbner først et valg mellem HOME og AWAY.</td><td><span class="tag y">Rettet</span></td></tr>
+    <tr><td>Linjer med hjælpetekst gik ud over kanten på den runde skærm på 218 pixels.</td><td>Kortere tekst, rykket ind fra kanten.</td><td><span class="tag y">Rettet</span></td></tr>
+    <tr><td>På Venu Sq 2 er systemskrifterne store i forhold til skærmen, så rækkerne overlappede.</td><td>Et kompakt layout kun til små rektangler, stablet ud fra reelle skrifthøjder, hvor de store tal går en størrelse ned om nødvendigt.</td><td><span class="tag y">Rettet</span></td></tr>
+    <tr><td>Sort-hvide Instinct-skærme kan ikke vise gul eller rød, og grå forsvinder.</td><td>Udeladt af dette build; en sort-hvid tilstand er planlagt.</td><td><span class="tag p">Planlagt</span></td></tr>
    </tbody>
   </table>
   </div>
@@ -293,21 +293,21 @@ ul{padding-left:20px;margin:0 0 12px;max-width:68ch}li{margin-bottom:6px}
 <section class="band alt" id="insights">
  <div class="wrap two">
   <div>
-   <h2>Insights from building it</h2>
+   <h2>Indsigter fra arbejdet</h2>
    <ul>
-    <li><b>The rules were the real work.</b> One evening of mapping settled quarters, the 35-point rule, the warning and timeouts before any code was written.</li>
-    <li><b>Two control schemes, tested separately.</b> A layout that works with touch can trap a button-only user, as the 255S showed.</li>
-    <li><b>The simulator checks layout, not the field.</b> Vibration strength, sunlight, a sleeve on the screen and battery over a game need a real game.</li>
-    <li><b>Know the platform's limits.</b> A watch app can't silence notifications or run its timers while closed; the design works around both.</li>
+    <li><b>Reglerne var det egentlige arbejde.</b> Én aftens kortlægning fastlagde quarters, 35-points-reglen, advarslen og timeouts, før der blev skrevet en linje kode.</li>
+    <li><b>To betjeningsformer, testet hver for sig.</b> Et layout, der virker med touch, kan låse en bruger med kun knapper fast, som 255S viste.</li>
+    <li><b>Simulatoren tjekker layout, ikke banen.</b> Vibrationsstyrke, sollys, et ærme på skærmen og batteriforbrug over en kamp kræver en rigtig kamp.</li>
+    <li><b>Kend platformens grænser.</b> En urapp kan ikke slå notifikationer fra eller køre sine timere, mens den er lukket; designet omgår begge dele.</li>
    </ul>
   </div>
   <div>
-   <h2>What I learned</h2>
+   <h2>Hvad jeg har lært</h2>
    <ul>
-    <li>Build the smallest useful thing for one watch first; the referee app grew out of a play clock that already worked.</li>
-    <li>Test the smallest and oddest screens first: two of the four simulator checks found nothing, and the two oddest screens found every fix.</li>
-    <li>Let the tools write what must be exact, like device ids; one wrong id stops the whole build.</li>
-    <li>Porting to Apple Watch or Wear OS would be a rewrite, but the rules, screens and controls carry over unchanged.</li>
+    <li>Byg den mindste brugbare ting til ét ur først; dommer-appen voksede ud af en play clock, der allerede virkede.</li>
+    <li>Test de mindste og mest usædvanlige skærme først: to af de fire simulatortjek fandt intet, og de to mest usædvanlige skærme fandt alle rettelserne.</li>
+    <li>Lad værktøjerne skrive det, der skal være præcist, som enheds-id'er; ét forkert id stopper hele buildet.</li>
+    <li>En overførsel til Apple Watch eller Wear OS ville kræve en ny kodebase, men reglerne, skærmene og betjeningen kan genbruges uændret.</li>
    </ul>
   </div>
  </div>
@@ -316,24 +316,24 @@ ul{padding-left:20px;margin:0 0 12px;max-width:68ch}li{margin-bottom:6px}
 <section class="band" id="next">
  <div class="wrap two">
   <div>
-   <h2>Built today</h2>
+   <h2>Bygget i dag</h2>
    <ul>
-    <li>Play Clock for the Venu X1, installed on the coach's watch</li>
-    <li>Ref Clock: home screen with play clock, game clock, and score and timeouts</li>
-    <li>Quarters, halftime and final; running-clock and two-minute flags</li>
-    <li>Auto-save, undo, clock and quarter editing; settings for quarter length (8 to 15 min) and timeouts (2 to 4)</li>
-    <li>Touch and button controls; 68 watch models in one build</li>
+    <li>Play Clock til Venu X1, installeret på mit ur</li>
+    <li>Ref Clock: startskærm med play clock, kampur samt score og timeouts</li>
+    <li>Quarters, pause og slut; markering af running clock og two-minute warning</li>
+    <li>Automatisk gem, fortryd, retning af ur og quarter; indstillinger for quarter-længde (8–15 min) og timeouts (2–4)</li>
+    <li>Betjening med touch og knapper; 68 urmodeller i ét build</li>
    </ul>
   </div>
   <div>
-   <h2>Planned, not built</h2>
+   <h2>Planlagt, ikke bygget</h2>
    <ul>
-    <li>A full game on the wrist: vibration strength, the screen outdoors, accidental touches, and battery measured over a game</li>
-    <li>Share with a small group of officials first, one build per watch they wear</li>
-    <li>Publish on the Connect IQ Store once field-tested</li>
-    <li>A black-and-white layout for the Instinct 2, 3 Solar and E</li>
-    <li>Older watches (fēnix 6, Forerunner 245 and 945, vívoactive 4)</li>
-    <li>Parked: a downs indicator, overtime, and jumping back to the clock after a score</li>
+    <li>En hel kamp på håndleddet: vibrationsstyrke, skærmen udendørs, utilsigtede tryk og batteriforbrug målt over en kamp</li>
+    <li>Del først med en lille gruppe dommere, ét build pr. ur, de bruger</li>
+    <li>Udgiv i Connect IQ Store, når appen er testet på banen</li>
+    <li>Et sort-hvidt layout til Instinct 2, 3 Solar og E</li>
+    <li>Ældre ure (fēnix 6, Forerunner 245 og 945, vívoactive 4)</li>
+    <li>Parkeret: downs-indikator, overtid og at springe tilbage til uret efter en score</li>
    </ul>
   </div>
  </div>
@@ -342,8 +342,8 @@ ul{padding-left:20px;margin:0 0 12px;max-width:68ch}li{margin-bottom:6px}
 <style>footer{border-top:14px solid transparent;border-image:repeating-linear-gradient(90deg,#111 0 14px,#fff 14px 28px) 14}</style>
 <footer class="band">
  <div class="wrap">
-  <p class="note">Built by Anders Søby, M.Sc. Sport Science and Health, Head Coach Odense Badgers, with Claude as coding partner, October 2026. Screens are from Garmin's Connect IQ simulator, cropped to the display. Garmin, Venu, fēnix, Forerunner and Instinct are Garmin's trademarks; Ref Clock is an independent app, not made or endorsed by Garmin or DAFF.</p>
-  <p class="note"><a href="../">&larr; Back to portfolio</a></p>
+  <p class="note">Bygget af Anders Søby, cand.scient. i Idræt &amp; Sundhed, cheftræner i Odense Badgers, med Claude som kodepartner, oktober 2026. Skærmene er fra Garmins Connect IQ-simulator, beskåret til displayet. Garmin, Venu, fēnix, Forerunner og Instinct er Garmins varemærker; Ref Clock er en uafhængig app, som hverken er lavet eller godkendt af Garmin eller DAFF.</p>
+  <p class="note"><a href="../">&larr; Tilbage til portfolio</a></p>
  </div>
 </footer>
 

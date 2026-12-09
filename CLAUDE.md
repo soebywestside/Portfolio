@@ -13,9 +13,9 @@ index.html            Front page (Danish): hero with portrait and profile, CV (e
                       and volunteer work, jobs, skills), then project intro with key figures and
                       four project sections
 img/                  Photos for the front page (portrait.jpg, headcoach-field.jpg)
-badgers-film/         Case study: film tool for Odense Badgers (English)
-cycling-ai/           Case study: AI_bike_analyst (English), screenshots in cycling-ai/img/
-ref-clock/            Case study: Ref Clock Garmin referee app (English)
+badgers-film/         Case study: film tool for Odense Badgers (Danish)
+cycling-ai/           Case study: AI_bike_analyst (Danish), screenshots in cycling-ai/img/
+ref-clock/            Case study: Ref Clock Garmin referee app (Danish)
 ```
 
 The front page links to each case study with a "Læs hele casen" button. Each case
@@ -37,8 +37,11 @@ Jobsøgning folder, outside this repo). Only use facts from there or from Anders
   figure on the front page must come from a case study or from Anders himself. If a
   tool is unfinished, say so (e.g. full-game snap detection still needs tuning;
   Ref Clock has not been tested in a real game yet).
-- **Language:** front page in Danish; case studies stay in English for now (do not
-  translate unless asked). Mark links to case studies "(engelsk)".
+- **Language:** the whole site is in Danish (case studies translated December 2026;
+  the English versions are in git history). American football terms Danish coaches
+  use in English stay in English (snap, line of scrimmage, down, run/pass, play
+  clock). Use Danish decimal commas (0,5 yd). Screenshots show the tools' English UI;
+  the captions say so. Back links read "← Tilbage til portfolio".
 - **Wording:** "playbook", not "playbog".
 - **Contact:** email only (anderssoeby@gmail.com). Do **not** put a phone number on
   the site.

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cycling AI case study</title>
-<meta name="claude:search" content="A one-page portfolio case study of a local cycling analytics platform that pairs a deterministic Python calculation engine with a language model that only explains results. Covers the problem, the architecture drawn as a race stage profile, design principles, stress-test findings, example insights and lessons learned. Includes screenshots of the dashboard. Reads like a race road book with power-zone colours.">
+<title>AI_bike_analyst – case</title>
+<meta name="claude:search" content="En portfolio-case på én side om en lokal analyseplatform til cykeldata, der kobler en deterministisk beregningsmotor i Python med en sprogmodel, som kun forklarer resultaterne. Dækker problemet, arkitekturen tegnet som en etapeprofil, designprincipper, fund fra stresstests, eksempler på indsigter og erfaringer. Med skærmbilleder af dashboardet. Læses som en rutebog med wattzonefarver.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -91,43 +91,43 @@ figcaption{font-size:15px;color:var(--mute);margin-top:8px;max-width:70ch}
 
 <header class="band road">
  <div class="wrap">
-  <a class="back" href="../">&larr; Back to portfolio</a>
-  <h1>An AI cycling analyst where the model never does the maths</h1>
-  <p class="lede">A local analytics platform for my own ride data. Deterministic Python computes every number. A language model only reads those results back and explains them, and every answer shows which tools its numbers came from.</p>
-  <ul class="meta"><li>Python</li><li>DuckDB</li><li>pandas</li><li>Streamlit</li><li>Ollama, qwen2.5:14b</li><li>Anthropic API for comparison</li><li>About 68 real rides</li></ul>
-  <div class="fig" id="prof"><svg class="prof" id="profsvg" role="img" aria-label="The system drawn as a stage profile, rising from raw ride files to the dashboard"></svg></div>
+  <a class="back" href="../">&larr; Tilbage til portfolio</a>
+  <h1>En AI-analytiker til cykling, hvor modellen aldrig regner selv</h1>
+  <p class="lede">En lokal analyseplatform til mine egne cykeldata. Deterministisk Python beregner hvert eneste tal. En sprogmodel læser kun resultaterne og forklarer dem, og hvert svar viser, hvilke værktøjer tallene kom fra.</p>
+  <ul class="meta"><li>Python</li><li>DuckDB</li><li>pandas</li><li>Streamlit</li><li>Ollama, qwen2.5:14b</li><li>Anthropic API til sammenligning</li><li>Ca. 68 rigtige ture</li></ul>
+  <div class="fig" id="prof"><svg class="prof" id="profsvg" role="img" aria-label="Systemet tegnet som en etapeprofil, der stiger fra rå turfiler til dashboardet"></svg></div>
   <ol class="stations" id="stations"></ol>
  </div>
 </header>
 
-<nav class="scroll" aria-label="Sections">
- <a href="#problem">Problem</a><a href="#architecture">Architecture</a><a href="#dashboard">Dashboard</a><a href="#principles">Principles</a><a href="#stress">Stress testing</a><a href="#insights">Example insights</a><a href="#learned">What I learned</a><a href="#next">Next</a>
+<nav class="scroll" aria-label="Afsnit">
+ <a href="#problem">Problem</a><a href="#architecture">Arkitektur</a><a href="#dashboard">Dashboard</a><a href="#principles">Principper</a><a href="#stress">Stresstest</a><a href="#insights">Eksempler på indsigter</a><a href="#learned">Hvad jeg har lært</a><a href="#next">Næste skridt</a>
 </nav>
 
 <section class="band" id="problem">
  <div class="wrap two">
   <div>
-   <h2>Numbers a coach can trust, explained in plain language</h2>
-   <p>Coaches at development level rarely have an analyst. They have a free platform like Intervals.icu, perhaps TrainingPeaks, and spreadsheets. The data is there, but turning it into a clear sentence about a rider takes time nobody has.</p>
-   <p>Language models are good at that sentence and bad at the arithmetic behind it. Asked about training data, they invent deltas, recombine numbers into new ones and supply confident physiological explanations for trends they never looked at. For a coach making decisions about a young rider, a fluent wrong answer is worse than no answer.</p>
+   <h2>Tal en træner kan stole på, forklaret i et klart sprog</h2>
+   <p>Trænere på udviklingsniveau har sjældent en analytiker. De har en gratis platform som Intervals.icu, måske TrainingPeaks, og regneark. Dataene er der, men at gøre dem til en klar sætning om en rytter tager tid, som ingen har.</p>
+   <p>Sprogmodeller er gode til den sætning og dårlige til regnestykket bag den. Spurgt om træningsdata opfinder de forskelle, kombinerer tal til nye tal og leverer selvsikre fysiologiske forklaringer på tendenser, de aldrig har set på. For en træner, der skal træffe beslutninger om en ung rytter, er et flydende forkert svar værre end intet svar.</p>
   </div>
   <div>
-   <p class="pull">The question I set out to answer: can an LLM be made useful for performance analysis if it is never allowed to calculate anything?</p>
-   <p>I built it on my own data from a Garmin Edge 840, a 4iiii single-sided power meter, a Garmin HRM-Dual strap and a Garmin Venu X1, which adds respiration rate. With a BA and an M.Sc. in Sport Science and Health, I wanted to understand what these platforms compute under the hood by building a simplified one.</p>
+   <p class="pull">Spørgsmålet, jeg ville besvare: Kan en sprogmodel blive nyttig til præstationsanalyse, hvis den aldrig får lov at regne noget ud?</p>
+   <p>Jeg byggede det på mine egne data fra en Garmin Edge 840, en ensidet 4iiii-wattmåler, en Garmin HRM-Dual-pulsmåler og et Garmin Venu X1, der også måler respirationsfrekvens. Med en bachelor og en kandidat i Idræt &amp; Sundhed ville jeg forstå, hvad disse platforme beregner bag kulisserne, ved selv at bygge en forenklet udgave.</p>
   </div>
  </div>
 </section>
 
 <section class="band alt" id="architecture">
  <div class="wrap">
-  <h2>Four stages built, each one a layer the next can trust</h2>
+  <h2>Fire trin bygget, hvert et lag det næste kan stole på</h2>
   <div class="tbl"><table class="stack">
-   <thead><tr><th>Stage</th><th>What it does</th><th>Why it matters</th></tr></thead>
+   <thead><tr><th>Trin</th><th>Hvad det gør</th><th>Hvorfor det betyder noget</th></tr></thead>
    <tbody>
-    <tr><td>1. Ingestion</td><td>Reads Garmin FIT files into DuckDB. Every channel (power, heart rate, cadence, speed, respiration) gets its own quality flag. Content hashing stops duplicate imports.</td><td>Bad sensor data is labelled at the door, so no later step silently averages over a dropout.</td></tr>
-    <tr><td>2. Calculation engine</td><td>Power curve, best efforts, estimated FTP and durability: power still available after accumulated work, bucketed in kJ/kg. Small samples get a confidence flag. GoldenCheetah served as the reference architecture.</td><td>All maths is plain, testable Python with known inputs and outputs.</td></tr>
-    <tr><td>3. AI analyst</td><td>Seven narrowly scoped tools the model can call: best efforts, best-effort trend, durability, body weight, heart rate / cadence / speed, training load history and individual rides.</td><td>The model chooses a tool and reads its result. It has no route to raw data and nothing left to compute.</td></tr>
-    <tr><td>4. Dashboard</td><td>Streamlit app with tabs for Power, Progression, Training Load, Elevation, Body and Sensors, Individual Rides and Ask Analyst, each with a short explainer.</td><td>Charts and the analyst draw on the same functions, so both always show the same number.</td></tr>
+    <tr><td>1. Dataimport</td><td>Læser Garmins FIT-filer ind i DuckDB. Hver kanal (watt, puls, kadence, fart, respiration) får sin egen kvalitetsmarkering. Hashing af indholdet forhindrer dobbelte importer.</td><td>Dårlige sensordata markeres ved døren, så intet senere trin i det stille tager gennemsnit hen over et udfald.</td></tr>
+    <tr><td>2. Beregningsmotor</td><td>Wattkurve, bedste præstationer, estimeret FTP og durability: den watt, der stadig er til rådighed efter akkumuleret arbejde, inddelt i kJ/kg. Små datamængder får en usikkerhedsmarkering. GoldenCheetah fungerede som referencearkitektur.</td><td>Al matematik er almindelig, testbar Python med kendte input og output.</td></tr>
+    <tr><td>3. AI-analytiker</td><td>Syv snævert afgrænsede værktøjer, modellen kan kalde: bedste præstationer, udvikling i bedste præstationer, durability, kropsvægt, puls/kadence/fart, træningsbelastning over tid og enkelte ture.</td><td>Modellen vælger et værktøj og læser resultatet. Den har ingen adgang til rådata og intet tilbage at regne på.</td></tr>
+    <tr><td>4. Dashboard</td><td>Streamlit-app med faner for Power, Progression, Training Load, Elevation, Body and Sensors, Individual Rides og Ask Analyst, hver med en kort forklaring.</td><td>Grafer og analytiker bruger de samme funktioner, så de altid viser det samme tal.</td></tr>
    </tbody>
   </table></div>
  </div>
@@ -135,71 +135,71 @@ figcaption{font-size:15px;color:var(--mute);margin-top:8px;max-width:70ch}
 
 <section class="band" id="dashboard">
  <div class="wrap">
-  <h2>Inside the dashboard, running on my own rides</h2>
-  <figure class="wide"><img src="img/profile.jpg" alt="Elevation profile of an 81 km ride coloured by power, red and orange on the climbs, dark on the long descent" width="2280" height="642" loading="lazy"><figcaption>An 81 km ride from August 2025, the profile coloured by power with 30-second smoothing. The hard efforts sit on the climbs, and the long dark stretch after the roughly 600 m summit is the descent, where I was barely pedalling. You can't see that pattern in an elevation chart or a power chart on their own.</figcaption></figure>
+  <h2>Inde i dashboardet, kørt på mine egne ture</h2>
+  <figure class="wide"><img src="img/profile.jpg" alt="Højdeprofil af en 81 km tur farvet efter watt, rød og orange på stigningerne og mørk på den lange nedkørsel" width="2280" height="642" loading="lazy"><figcaption>En tur på 81 km fra august 2025, hvor profilen er farvet efter watt med 30 sekunders udglatning. De hårde indsatser ligger på stigningerne, og den lange mørke strækning efter toppen på cirka 600 m er nedkørslen, hvor jeg knap trådte i pedalerne. Det mønster kan man ikke se i en højdegraf eller en wattgraf hver for sig.</figcaption></figure>
   <div class="shots">
-   <figure><img src="img/durability.jpg" alt="Durability chart: best 1, 5 and 20 minute power split by work already done, in kJ per kg" width="2280" height="1136" loading="lazy"><figcaption>Durability: best 1, 5 and 20-minute power, split by how much work (kJ/kg) was already done in the ride. Thin buckets are listed as lower confidence, and excluded rides are counted under the chart instead of being dropped silently.</figcaption></figure>
-   <figure><img src="img/ask.jpg" alt="Ask your analyst tab with example questions and a trust explainer" width="2280" height="782" loading="lazy"><figcaption>Ask Analyst: example questions plus a "how far should I trust it?" note. Every answer comes with a panel listing the tools called and their arguments. The live model isn't shown in this capture.</figcaption></figure>
+   <figure><img src="img/durability.jpg" alt="Durability-graf: bedste watt over 1, 5 og 20 minutter fordelt efter allerede udført arbejde i kJ pr. kg" width="2280" height="1136" loading="lazy"><figcaption>Durability: bedste watt over 1, 5 og 20 minutter fordelt efter, hvor meget arbejde (kJ/kg) der allerede var udført på turen. Grupper med få data markeres med lavere sikkerhed, og fravalgte ture tælles op under grafen i stedet for at blive udeladt i stilhed.</figcaption></figure>
+   <figure><img src="img/ask.jpg" alt="Fanen Ask Analyst med eksempelspørgsmål og en forklaring om, hvor meget man kan stole på svarene" width="2280" height="782" loading="lazy"><figcaption>Ask Analyst: eksempelspørgsmål og en note om, hvor meget man kan stole på svarene. Hvert svar kommer med et panel, der viser de kaldte værktøjer og deres argumenter. Den kørende model er ikke med på dette skærmbillede. Dashboardets brugerflade er på engelsk.</figcaption></figure>
   </div>
  </div>
 </section>
 
 <section class="band alt" id="principles">
  <div class="wrap">
-  <h2>Design principles</h2>
+  <h2>Designprincipper</h2>
   <div class="prin">
-   <div><h3>The model interprets, Python calculates</h3><p>Every figure the analyst states must exist in a tool result. Where a comparison was needed, the delta is pre-computed and handed over rather than left for the model to work out.</p></div>
-   <div><h3>Uncertainty is shown, not hidden</h3><p>Low-sample periods are flagged, FTP is labelled as an estimate, data gaps are named, and any answer given without a tool call carries a visible "unverified" warning.</p></div>
-   <div><h3>Durability over a single FTP number</h3><p>How much power a rider keeps after hours of work says more about racing than a fresh-legs snapshot. Mainstream tools like Strava and TrainingPeaks don't surface it by default.</p></div>
-   <div><h3>Normalise to the rider</h3><p>Work is bucketed in kJ/kg, not absolute kJ, so a light climber and a heavy rouleur doing the same relative work land in the same bucket.</p></div>
-   <div><h3>Give the model only what it can use</h3><p>GPS traces never reach the AI tools. They are private, and a list of coordinates is useless to a language model. Route maps stay on the dashboard.</p></div>
-   <div><h3>Show the receipts</h3><p>Every analyst answer has a "where these numbers came from" panel listing the tools called and their arguments, plus a plain note on the model's known weak spots.</p></div>
+   <div><h3>Modellen fortolker, Python beregner</h3><p>Hvert tal, analytikeren nævner, skal findes i et værktøjsresultat. Hvor en sammenligning var nødvendig, beregnes forskellen på forhånd og gives videre i stedet for at overlade udregningen til modellen.</p></div>
+   <div><h3>Usikkerhed vises, den skjules ikke</h3><p>Perioder med få data markeres, FTP er mærket som et estimat, huller i data nævnes, og ethvert svar givet uden et værktøjskald får en synlig "ikke verificeret"-advarsel.</p></div>
+   <div><h3>Durability frem for ét FTP-tal</h3><p>Hvor meget watt en rytter har tilbage efter timers arbejde, siger mere om løb end et øjebliksbillede på friske ben. Udbredte værktøjer som Strava og TrainingPeaks viser det ikke som standard.</p></div>
+   <div><h3>Normalisér til rytteren</h3><p>Arbejde inddeles i kJ/kg, ikke i absolutte kJ, så en let klatrer og en tung rouleur, der udfører det samme relative arbejde, havner i samme gruppe.</p></div>
+   <div><h3>Giv kun modellen det, den kan bruge</h3><p>GPS-spor når aldrig AI-værktøjerne. De er private, og en liste af koordinater er ubrugelig for en sprogmodel. Rutekort bliver på dashboardet.</p></div>
+   <div><h3>Vis kvitteringerne</h3><p>Hvert svar fra analytikeren har et panel om, hvor tallene kom fra, med de kaldte værktøjer og deres argumenter, plus en klar note om modellens kendte svagheder.</p></div>
   </div>
  </div>
 </section>
 
 <section class="band" id="stress">
  <div class="wrap">
-  <h2>Stress testing turned prompt rules into structural fixes</h2>
-  <p>I tested the analyst against questions where I knew the right answer and logged each way it failed. Most of the lasting fixes changed what the tools return. Asking the model more firmly in the prompt helped less.</p>
+  <h2>Stresstests gjorde promptregler til strukturelle rettelser</h2>
+  <p>Jeg testede analytikeren med spørgsmål, hvor jeg kendte det rigtige svar, og noterede hver måde, den fejlede på. De fleste varige rettelser ændrede det, værktøjerne returnerer. At bede modellen mere bestemt i prompten hjalp mindre.</p>
   <div class="tbl"><table class="stack">
-   <thead><tr><th>Failure mode</th><th>What the model did</th><th>Fix</th></tr></thead>
+   <thead><tr><th>Fejltype</th><th>Hvad modellen gjorde</th><th>Rettelse</th></tr></thead>
    <tbody>
-    <tr><td>Fabricated delta</td><td>Asked how FTP evolved over a season, the local model said <em>+51 W / +28%</em>. The real change was +101 W / +56%.</td><td>The trend tool now returns a pre-computed trend summary. With a correct number to read, the model stopped inventing one.</td></tr>
-    <tr><td>Arithmetic recombination</td><td>Took "37 rides used" and subtracted the 3 excluded rides a second time, reporting <em>34 rides</em>.</td><td>A rule against deriving new figures. On retest it left the count out rather than recompute it.</td></tr>
-    <tr><td>Impossible percentage</td><td>Called a year's rides <em>"under 15% of the total"</em>. That would need more than 73 rides in a database holding 68.</td><td>Evidence that prompt-only fixes have limits, which pushed more summary values into the tools.</td></tr>
-    <tr><td>Invented cause</td><td>Credited an FTP jump to <em>"increased training volume"</em> using a tool that returns no volume data at all.</td><td>A rule to separate what the data shows from why. Later answers said "I can confirm the jump, but I can't tell you why" and named the data needed.</td></tr>
-    <tr><td>Silent omission</td><td>Dropped two months from a monthly list and claimed a third month had no data when it did.</td><td>Caught by checking output against the tool result line by line, then retested.</td></tr>
-    <tr><td>Prompt bloat</td><td>Individually sensible patches grew the system prompt to 1,469 words and a previously reliable comparison broke.</td><td>Consolidated twice. Prompt length is now tracked as a regression risk.</td></tr>
+    <tr><td>Opfundet forskel</td><td>Spurgt om, hvordan FTP udviklede sig over en sæson, svarede den lokale model <em>+51 W / +28 %</em>. Den reelle ændring var +101 W / +56 %.</td><td>Udviklingsværktøjet returnerer nu et færdigberegnet resumé af udviklingen. Med et korrekt tal at læse holdt modellen op med at opfinde et.</td></tr>
+    <tr><td>Kombinerede tal</td><td>Tog "37 ture brugt" og trak de 3 fravalgte ture fra en gang til og rapporterede <em>34 ture</em>.</td><td>En regel mod at udlede nye tal. Ved gentest udelod den antallet i stedet for at regne det om.</td></tr>
+    <tr><td>Umulig procentsats</td><td>Kaldte et års ture for <em>"under 15 % af det samlede antal"</em>. Det ville kræve over 73 ture i en database med 68.</td><td>Bevis på, at rettelser alene i prompten har grænser, hvilket flyttede flere resumétal ind i værktøjerne.</td></tr>
+    <tr><td>Opfundet årsag</td><td>Tilskrev et FTP-spring <em>"øget træningsmængde"</em> ud fra et værktøj, der slet ikke returnerer data om mængde.</td><td>En regel om at skelne mellem, hvad dataene viser, og hvorfor. Senere svar lød "Jeg kan bekræfte springet, men ikke sige hvorfor" og nævnte de data, der skulle til.</td></tr>
+    <tr><td>Stiltiende udeladelse</td><td>Udelod to måneder fra en månedsoversigt og påstod, at en tredje måned ikke havde data, selvom den havde.</td><td>Fanget ved at tjekke output mod værktøjsresultatet linje for linje og derefter gentestet.</td></tr>
+    <tr><td>Oppustet prompt</td><td>Hver for sig fornuftige rettelser fik systemprompten til at vokse til 1.469 ord, og en tidligere pålidelig sammenligning gik i stykker.</td><td>Samlet og strammet op to gange. Promptens længde følges nu som en risiko for tilbagefald.</td></tr>
    </tbody>
   </table></div>
-  <p class="cap">Running the same battery through the Anthropic API (Claude Sonnet) as a comparison, the API model handled compound questions such as comparing two seasons' trends that the local 14B model consistently failed. That limitation is documented and stated in the app itself.</p>
+  <p class="cap">Da det samme testbatteri blev kørt gennem Anthropic API (Claude Sonnet) til sammenligning, klarede API-modellen sammensatte spørgsmål, fx sammenligning af to sæsoners udvikling, som den lokale 14B-model konsekvent fejlede på. Den begrænsning er dokumenteret og står i selve appen.</p>
  </div>
 </section>
 
 <section class="band alt" id="insights">
  <div class="wrap">
-  <h2>Example insights from building it</h2>
+  <h2>Eksempler på indsigter fra arbejdet</h2>
   <div class="ins">
    <div class="card">
-    <h3>Absolute kJ buckets mislead</h3>
-    <p>The same 300 kJ of work is a different load for different riders. Converting to kJ/kg puts equal relative effort in the same bucket, which is what makes durability comparable across a squad.</p>
+    <h3>Grupper i absolutte kJ snyder</h3>
+    <p>De samme 300 kJ arbejde er en forskellig belastning for forskellige ryttere. Omregning til kJ/kg placerer samme relative indsats i samme gruppe, og det er det, der gør durability sammenlignelig på tværs af et hold.</p>
     <div class="bars" id="kj"></div>
-    <p class="cap">Illustration: 300 kJ divided by rider mass.</p>
+    <p class="cap">Illustration: 300 kJ divideret med rytterens vægt.</p>
    </div>
    <div class="card">
-    <h3>A unit bug that looked like real data</h3>
-    <p>Every ride showed a VAM of 0. FIT files store it in metres per second, and values like 0.07 were being rounded to zero. A read-only check confirmed it before any fix: raw values ran 0.031 to 0.17, and ×3600 landed above the whole-ride gain per hour, as expected because Garmin averages over climbing sections only. The field is now named avg_vam_mh so the unit can't be lost again.</p>
-    <div class="fig vam" id="vam"><svg id="vamsvg" role="img" aria-label="Corrected VAM compared with whole-ride climbing per hour for twelve rides"></svg></div>
-    <p class="cap">Twelve rides from the diagnostic run, metres per hour. Denmark is flat, so low values are correct.</p>
+    <h3>En enhedsfejl, der lignede rigtige data</h3>
+    <p>Alle ture viste en VAM på 0. FIT-filer gemmer den i meter pr. sekund, og værdier som 0,07 blev rundet ned til nul. Et skrivebeskyttet tjek bekræftede det før nogen rettelse: rå værdier lå mellem 0,031 og 0,17, og ×3600 landede over hele turens stigning pr. time, som forventet, fordi Garmin kun tager gennemsnit over stigningsafsnittene. Feltet hedder nu avg_vam_mh, så enheden ikke kan gå tabt igen.</p>
+    <div class="fig vam" id="vam"><svg id="vamsvg" role="img" aria-label="Rettet VAM sammenlignet med stigning pr. time for hele turen for tolv ture"></svg></div>
+    <p class="cap">Tolv ture fra diagnosekørslen, meter pr. time. Danmark er fladt, så lave værdier er korrekte.</p>
    </div>
    <div class="card">
-    <h3>Power on the terrain</h3>
-    <p>The ride view colours the elevation profile by power. Point-sampling single seconds for the chart painted false easy patches onto a steady climb (29 in a simulated 40-minute test), so power is now smoothed with a 30-second rolling mean, the same window Normalized Power uses, before it is downsampled. Climbs, descents and late efforts show up in one picture.</p>
+    <h3>Watt på terrænet</h3>
+    <p>Turvisningen farver højdeprofilen efter watt. Når grafen tog enkelte sekunder som stikprøver, malede den falske lette stykker ind på en jævn stigning (29 i en simuleret test på 40 minutter), så watt udglattes nu med et glidende gennemsnit over 30 sekunder, samme vindue som Normalized Power bruger, før der nedsamples. Stigninger, nedkørsler og sene indsatser ses i ét billede.</p>
    </div>
    <div class="card">
-    <h3>Refusing correctly is part of the design</h3>
-    <p>"What's my VO2max?" has no tool, so the right answer is "that isn't tracked". An early safeguard hid those answers too. Now they show with a warning placed before the text, so a legitimate "not tracked" gets through and a made-up number is still visibly marked.</p>
+    <h3>At afvise korrekt er en del af designet</h3>
+    <p>"Hvad er min VO2max?" har intet værktøj, så det rigtige svar er "det bliver ikke målt". En tidlig sikring skjulte også de svar. Nu vises de med en advarsel placeret før teksten, så et berettiget "måles ikke" slipper igennem, og et opdigtet tal stadig er synligt markeret.</p>
    </div>
   </div>
  </div>
@@ -207,42 +207,42 @@ figcaption{font-size:15px;color:var(--mute);margin-top:8px;max-width:70ch}
 
 <section class="band" id="learned">
  <div class="wrap">
-  <h2>What I learned</h2>
+  <h2>Hvad jeg har lært</h2>
   <ul class="learn">
-   <li><b>Put the guarantee in the architecture</b><span>A rule the model has to remember fails eventually. A number it never has to compute can't be computed wrong.</span></li>
-   <li><b>Test with answers you already know</b><span>Every failure above was caught because I knew my own data. That is the safety net a team tool has to build in, not assume.</span></li>
-   <li><b>Plausible is not correct</b><span>The VAM zeros and the 54% that appeared for two different years looked fine at a glance. Units and sanity checks come before charts.</span></li>
-   <li><b>Small local models have a ceiling</b><span>Running local and API backends side by side made the limit measurable instead of anecdotal.</span></li>
-   <li><b>More instructions can make it worse</b><span>Each patch was justified on its own. Together they rebuilt the regression they were meant to fix.</span></li>
-   <li><b>Know the landscape</b><span>Intervals.icu has had kJ-based durability curves since 2021 and Vekta serves WorldTour teams. The value here is understanding what these tools compute, not claiming to replace them.</span></li>
+   <li><b>Læg garantien i arkitekturen</b><span>En regel, modellen skal huske, svigter før eller siden. Et tal, den aldrig skal beregne, kan ikke beregnes forkert.</span></li>
+   <li><b>Test med svar, du allerede kender</b><span>Hver fejl ovenfor blev fanget, fordi jeg kendte mine egne data. Det er det sikkerhedsnet, et værktøj til et hold skal have indbygget, ikke tage for givet.</span></li>
+   <li><b>Troværdigt er ikke det samme som korrekt</b><span>VAM-nullerne og de 54 %, der dukkede op for to forskellige år, så fine ud ved første øjekast. Enheder og sanity checks kommer før grafer.</span></li>
+   <li><b>Små lokale modeller har et loft</b><span>At køre lokal model og API side om side gjorde grænsen målbar i stedet for anekdotisk.</span></li>
+   <li><b>Flere instruktioner kan gøre det værre</b><span>Hver rettelse var begrundet i sig selv. Tilsammen genskabte de den fejl, de skulle rette.</span></li>
+   <li><b>Kend markedet</b><span>Intervals.icu har haft kJ-baserede durability-kurver siden 2021, og Vekta betjener WorldTour-hold. Værdien her er at forstå, hvad disse værktøjer beregner, ikke at påstå at kunne erstatte dem.</span></li>
   </ul>
  </div>
 </section>
 
 <section class="band alt" id="next">
  <div class="wrap">
-  <h2>Where it goes next</h2>
-  <p>Three stages are scoped but not built. For any multi-rider version, detection will stay in Python: statistics and thresholds decide what is worth flagging, and the model only explains a flag after the fact, so it can't invent a cause for something it never analysed.</p>
+  <h2>Næste skridt</h2>
+  <p>Tre trin er beskrevet, men ikke bygget. I en version med flere ryttere vil detektion blive i Python: statistik og tærskler afgør, hvad der er værd at markere, og modellen forklarer kun en markering bagefter, så den ikke kan opfinde en årsag til noget, den aldrig har analyseret.</p>
   <div class="next">
-   <div><b>Research retrieval</b><span>Answers grounded in sport science literature, with embeddings and careful copyright handling.</span></div>
-   <div><b>Predictive models</b><span>Forward-looking estimates that carry the same confidence flags.</span></div>
-   <div><b>Multi-rider support</b><span>A coach view across a squad, built on the kJ/kg normalisation already in place. Currently a design sketch.</span></div>
+   <div><b>Opslag i forskning</b><span>Svar forankret i idrætsvidenskabelig litteratur, med embeddings og omhyggelig håndtering af ophavsret.</span></div>
+   <div><b>Prædiktive modeller</b><span>Fremadrettede estimater med de samme usikkerhedsmarkeringer.</span></div>
+   <div><b>Flere ryttere</b><span>En trænervisning på tværs af et hold, bygget på den kJ/kg-normalisering, der allerede er på plads. Indtil videre en designskitse.</span></div>
   </div>
  </div>
 </section>
 
-<footer class="band"><div class="wrap"><b>Anders Kirkemann Søby</b>, M.Sc. in Sport Science and Health, Denmark. Built locally with Python on my own ride data. All numbers on this page come from the project's own tests and logs. <a class="back" href="../">&larr; Back to portfolio</a></div></footer>
+<footer class="band"><div class="wrap"><b>Anders Kirkemann Søby</b>, cand.scient. i Idræt &amp; Sundhed, Danmark. Bygget lokalt med Python på mine egne cykeldata. Alle tal på denne side stammer fra projektets egne test og logs. <a class="back" href="../">&larr; Tilbage til portfolio</a></div></footer>
 
 <script>
 {
 const C=['var(--z1)','var(--z2)','var(--z3)','var(--z4)','var(--z5)'];
 const st=[
- {n:'FIT files',d:'Garmin head unit, power meter, HR strap, watch',z:0},
- {n:'Ingest + quality flags',d:'DuckDB, per-channel flags, de-duplication',z:1},
- {n:'Calculation engine',d:'Power curve, FTP estimate, durability in kJ/kg',z:3},
- {n:'Seven analyst tools',d:'Narrow, pre-computed results with confidence',z:4},
- {n:'LLM interprets',d:'Explains only what the tools returned',z:2},
- {n:'Dashboard',d:'Streamlit tabs and Ask Analyst with sources',z:1}
+ {n:'FIT-filer',d:'Garmin-cykelcomputer, wattmåler, pulsbælte, ur',z:0},
+ {n:'Import + kvalitetsmarkering',d:'DuckDB, markering pr. kanal, fjernelse af dubletter',z:1},
+ {n:'Beregningsmotor',d:'Wattkurve, FTP-estimat, durability i kJ/kg',z:3},
+ {n:'Syv analytikerværktøjer',d:'Snævre, færdigberegnede resultater med usikkerhed',z:4},
+ {n:'Sprogmodellen fortolker',d:'Forklarer kun det, værktøjerne returnerede',z:2},
+ {n:'Dashboard',d:'Streamlit-faner og Ask Analyst med kilder',z:1}
 ];
 document.getElementById('stations').innerHTML=st.map((s,i)=>`<li style="--c:${C[s.z]}"><i>Station ${i+1}</i><b>${s.n}</b><span>${s.d}</span></li>`).join('');
 const prof=[[0,.1],[.08,.14],[.16,.22],[.22,.2],[.3,.36],[.36,.48],[.42,.62],[.48,.78],[.53,.92],[.58,.86],[.64,.7],[.7,.66],[.76,.74],[.83,.58],[.9,.5],[1,.54]];
@@ -257,19 +257,19 @@ const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=8,R=
  out+=`<path d="${line}" fill="none" stroke="#fff" stroke-width="2"/>`;
  out+=`<line x1="${L}" x2="${W-R}" y1="${base}" y2="${base}" stroke="#4a505a"/>`;
  sx.forEach((x,i)=>{const y=Y(alt(x));out+=`<line x1="${X(x)}" x2="${X(x)}" y1="${y}" y2="${T-22}" stroke="#8b929c" stroke-dasharray="3 3"/><circle cx="${X(x)}" cy="${T-30}" r="12" fill="${C[st[i].z]}"/><text x="${X(x)}" y="${T-25}" text-anchor="middle" font-size="14" font-weight="700" fill="#111" style="stroke:none">${i+1}</text>`});
- out+=`<text x="${L}" y="${H-6}" font-size="13" fill="#a3a9b3">raw data</text><text x="${W-R}" y="${H-6}" font-size="13" fill="#a3a9b3" text-anchor="end">answer a coach can read</text>`;
+ out+=`<text x="${L}" y="${H-6}" font-size="13" fill="#a3a9b3">rådata</text><text x="${W-R}" y="${H-6}" font-size="13" fill="#a3a9b3" text-anchor="end">svar en træner kan læse</text>`;
  s.innerHTML=out};
 const ro1=new ResizeObserver(draw);ro1.observe(s);
 
-const kj=[{r:'60 kg climber',m:60},{r:'75 kg rider',m:75},{r:'90 kg rouleur',m:90}];
-document.getElementById('kj').innerHTML=kj.map(k=>{const v=300/k.m;return `<div class="bar"><span>${k.r}</span><div class="t"><i style="width:${v/5*100}%;background:var(--z${v>4.5?5:v>3.8?4:2})"></i></div><b>${v.toFixed(1)} kJ/kg</b></div>`}).join('');
+const kj=[{r:'Klatrer, 60 kg',m:60},{r:'Rytter, 75 kg',m:75},{r:'Rouleur, 90 kg',m:90}];
+document.getElementById('kj').innerHTML=kj.map(k=>{const v=300/k.m;return `<div class="bar"><span>${k.r}</span><div class="t"><i style="width:${v/5*100}%;background:var(--z${v>4.5?5:v>3.8?4:2})"></i></div><b>${v.toFixed(1).replace('.',',')} kJ/kg</b></div>`}).join('');
 
-const vam=[['17 Sep',382,186],['8 Apr',212,108],['13 Apr',227,95],['22 Apr',180,96],['6 May',241,129],['21 May',306,143],['17 Jun',266,136],['1 Jul',238,93],['11 Jul',223,107],['15 Jul',252,125],['20 Jul',259,129],['22 Jul',418,202]];
+const vam=[['17. sep',382,186],['8. apr',212,108],['13. apr',227,95],['22. apr',180,96],['6. maj',241,129],['21. maj',306,143],['17. jun',266,136],['1. jul',238,93],['11. jul',223,107],['15. jul',252,125],['20. jul',259,129],['22. jul',418,202]];
 const v=document.getElementById('vamsvg');
 const dv=()=>{const W=v.clientWidth,H=v.clientHeight;if(!W)return;const L=52,R=12,T=30,B=34,pw=W-L-R,ph=H-T-B,mx=450;const X=i=>L+(i+.5)*pw/vam.length,Y=y=>T+ph-y/mx*ph;let o='';
  [0,100,200,300,400].forEach(t=>{o+=`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--rule)"/><text x="${L-8}" y="${Y(t)+4}" text-anchor="end" font-size="13" fill="var(--mute)" style="stroke:var(--bg)">${t}</text>`});
  vam.forEach((d,i)=>{o+=`<line x1="${X(i)}" x2="${X(i)}" y1="${Y(d[2])}" y2="${Y(d[1])}" stroke="var(--mute)" stroke-width="2"/><circle cx="${X(i)}" cy="${Y(d[2])}" r="5" fill="var(--z2)"/><circle cx="${X(i)}" cy="${Y(d[1])}" r="6" fill="var(--z5)"/>`;if(W>=520||i%3==0)o+=`<text x="${X(i)}" y="${H-12}" text-anchor="middle" font-size="13" fill="var(--mute)" style="stroke:var(--bg)">${d[0]}</text>`});
- o+=`<circle cx="${L+6}" cy="12" r="6" fill="var(--z5)"/><text x="${L+16}" y="17" font-size="13" fill="var(--ink)" style="stroke:var(--bg)">VAM ×3600</text><circle cx="${L+116}" cy="12" r="5" fill="var(--z2)"/><text x="${L+126}" y="17" font-size="13" fill="var(--ink)" style="stroke:var(--bg)">gain per hour</text>`;
+ o+=`<circle cx="${L+6}" cy="12" r="6" fill="var(--z5)"/><text x="${L+16}" y="17" font-size="13" fill="var(--ink)" style="stroke:var(--bg)">VAM ×3600</text><circle cx="${L+116}" cy="12" r="5" fill="var(--z2)"/><text x="${L+126}" y="17" font-size="13" fill="var(--ink)" style="stroke:var(--bg)">stigning pr. time</text>`;
  v.innerHTML=o};
 const ro2=new ResizeObserver(dv);ro2.observe(v);
 }

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Badgers film tool</title>
-<meta name="claude:search" content="Case study of a home-built American football film tool that finds each snap in game film, cuts one clip per play, reads the line of scrimmage from the painted yard lines, and pre-fills a Hudl-format play log. Green turf header with a player-speed chart of one drive, results tables, screenshots of the tagger, design principles, failures with their fixes, and what is built versus planned.">
+<title>Badgers filmværktøj</title>
+<meta name="claude:search" content="Case om et hjemmebygget filmværktøj til amerikansk fodbold, der finder hvert snap i kampfilm, klipper ét klip pr. spil, aflæser line of scrimmage fra de malede yardlinjer og udfylder en spillog i Hudls format. Grønt græs-header med en graf over spillerfart i én drive, resultattabeller, skærmbilleder af tagging-værktøjet, designprincipper, fejl og rettelser, og hvad der er bygget kontra planlagt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -79,70 +79,70 @@ footer{border-top:6px solid var(--turf)}
 
 <header class="band hero">
  <div class="wrap">
-  <a class="back" href="../">&larr; Back to portfolio</a>
-  <h1>From raw game film to a tagged play log, three keys a play</h1>
-  <p class="lede">A film tool for the Odense Badgers, a Danish American football club. It finds every snap in a game film, cuts one clip per play, reads the line of scrimmage off the painted yard lines, works out down and distance, and hands the coach a pre-filled log in Hudl's import format.</p>
-  <p class="by">Anders Søby, M.Sc. Sport Science and Health, Head Coach Odense Badgers.</p>
+  <a class="back" href="../">&larr; Tilbage til portfolio</a>
+  <h1>Fra rå kampfilm til en tagget spillog med tre tastetryk pr. spil</h1>
+  <p class="lede">Et filmværktøj til Odense Badgers, en dansk klub i amerikansk fodbold. Det finder hvert snap i en kampfilm, klipper ét klip pr. spil, aflæser line of scrimmage fra de malede yardlinjer, regner down og distance ud og giver træneren en færdigudfyldt spillog i Hudls importformat.</p>
+  <p class="by">Anders Søby, cand.scient. i Idræt &amp; Sundhed, cheftræner i Odense Badgers.</p>
   <div class="figs">
-   <div class="fg"><b>7 / 7</b><span>snaps found on a hand-marked drive, 0 false alarms</span></div>
-   <div class="fg"><b>0.5 yd</b><span>median line-of-scrimmage error vs the club's Hudl tags</span></div>
-   <div class="fg"><b>86%</b><span>downs right from film alone; 91% once penalties are tagged</span></div>
-   <div class="fg"><b>129 / 129</b><span>play types reproduced by the rules engine on a real tagged game</span></div>
+   <div class="fg"><b>7 / 7</b><span>snaps fundet i en håndmarkeret drive, 0 falske alarmer</span></div>
+   <div class="fg"><b>0,5 yd</b><span>median-afvigelse på line of scrimmage mod klubbens Hudl-tags</span></div>
+   <div class="fg"><b>86 %</b><span>downs rigtige ud fra filmen alene; 91 %, når straffe er tagget</span></div>
+   <div class="fg"><b>129 / 129</b><span>spiltyper genskabt af regelmotoren i en rigtig tagget kamp</span></div>
   </div>
-  <div class="fig" id="chart" role="img" aria-label="Player speed over a seven-minute drive with the seven detected snaps marked"><svg id="s"></svg></div>
-  <p class="cap">One drive, kickoff to interception, 7 minutes of wide-angle film. The line is how fast the players move (80th percentile, body heights per second, camera motion removed). Orange poles are the snaps the detector found; the chalk ticks under them are the hand-marked truth. The timeout at 5:31 makes no snap, so the motion detector lists it for review instead.</p>
+  <div class="fig" id="chart" role="img" aria-label="Spillerfart gennem en drive på syv minutter med de syv fundne snaps markeret"><svg id="s"></svg></div>
+  <p class="cap">Én drive fra kickoff til interception, 7 minutters vidvinkelfilm. Linjen viser, hvor hurtigt spillerne bevæger sig (80. percentil, kropshøjder pr. sekund, kamerabevægelse fjernet). De orange pæle er de snaps, detektoren fandt; de hvide streger under dem er de håndmarkerede facit. Timeouten ved 5:31 giver intet snap, så bevægelsesdetektoren lægger den på listen til gennemsyn i stedet.</p>
  </div>
 </header>
 
-<nav class="nav" aria-label="Sections"><a href="#problem">Problem</a><a href="#pipeline">Pipeline</a><a href="#tagger">Tagger</a><a href="#results">Results</a><a href="#principles">Principles</a><a href="#misses">What went wrong</a><a href="#insights">Insights</a><a href="#next">Next</a></nav>
+<nav class="nav" aria-label="Afsnit"><a href="#problem">Problem</a><a href="#pipeline">Pipeline</a><a href="#tagger">Tagging</a><a href="#results">Resultater</a><a href="#principles">Principper</a><a href="#misses">Hvad gik galt</a><a href="#insights">Indsigter</a><a href="#next">Næste skridt</a></nav>
 
 <section class="band" id="problem">
  <div class="wrap two">
   <div>
-   <h2>Tagging film by hand costs a coach a night per game</h2>
-   <p>Every play in Hudl needs a row: offense, defense or kick, quarter, series, down, distance, yard line, play type, result and gain. At around 130 plays a game, that is a long evening of pausing, rewinding and typing, every week of the season.</p>
-   <p>The paid way out is Hudl Assist, a done-for-you breakdown at $250 to $1,700 per team per season on top of a Hudl plan. The camera makers that clubs in Denmark actually film with (Veo, Pixellot, Spiideo) record American football fine, but their automatic analytics are built for soccer and do no football play tagging.</p>
-   <p>So the goal was set early: automate as much as possible, and turn the typing that remains into confirm-or-fix.</p>
+   <h2>Manuel filmtagging koster træneren en aften pr. kamp</h2>
+   <p>Hvert spil i Hudl skal have en række: offense, defense eller kick, quarter, serie, down, distance, yardlinje, spiltype, resultat og terræn. Med omkring 130 spil pr. kamp bliver det til en lang aften med pause, spol tilbage og tast, hver uge i hele sæsonen.</p>
+   <p>Den betalte løsning er Hudl Assist, hvor Hudl laver breakdown for klubben til 250–1.700 dollar pr. hold pr. sæson oven i et Hudl-abonnement. De kameraer, danske klubber faktisk filmer med (Veo, Pixellot, Spiideo), optager amerikansk fodbold fint, men deres automatiske analyse er bygget til fodbold og tagger ikke spil i amerikansk fodbold.</p>
+   <p>Målet blev derfor sat tidligt: automatisér så meget som muligt, og gør resten af tastearbejdet til bekræft eller ret.</p>
   </div>
   <div class="scroll">
    <table class="stack">
-    <thead><tr><th>Option</th><th>Cuts plays</th><th>Tags plays</th><th>Football</th></tr></thead>
+    <thead><tr><th>Løsning</th><th>Klipper spil</th><th>Tagger spil</th><th>Amerikansk fodbold</th></tr></thead>
     <tbody>
-     <tr><td data-l="Option">Hudl, coach tags</td><td data-l="Cuts plays">Camera or by hand</td><td data-l="Tags plays">By hand</td><td data-l="Football"><span class="tag y">Yes</span></td></tr>
-     <tr><td data-l="Option">Hudl Assist</td><td data-l="Cuts plays">Service</td><td data-l="Tags plays">Service, paid per season</td><td data-l="Football"><span class="tag y">Yes</span></td></tr>
-     <tr><td data-l="Option">Veo, Pixellot, Spiideo</td><td data-l="Cuts plays">Auto camera</td><td data-l="Tags plays">Soccer-first analytics</td><td data-l="Football"><span class="tag p">Records only</span></td></tr>
-     <tr><td data-l="Option">This tool</td><td data-l="Cuts plays">Automatic</td><td data-l="Tags plays">Pre-filled, coach confirms</td><td data-l="Football"><span class="tag y">Yes</span></td></tr>
+     <tr><td data-l="Løsning">Hudl, træneren tagger</td><td data-l="Klipper spil">Kamera eller i hånden</td><td data-l="Tagger spil">I hånden</td><td data-l="Amerikansk fodbold"><span class="tag y">Ja</span></td></tr>
+     <tr><td data-l="Løsning">Hudl Assist</td><td data-l="Klipper spil">Service</td><td data-l="Tagger spil">Service, betalt pr. sæson</td><td data-l="Amerikansk fodbold"><span class="tag y">Ja</span></td></tr>
+     <tr><td data-l="Løsning">Veo, Pixellot, Spiideo</td><td data-l="Klipper spil">Automatisk kamera</td><td data-l="Tagger spil">Analyse bygget til fodbold</td><td data-l="Amerikansk fodbold"><span class="tag p">Kun optagelse</span></td></tr>
+     <tr><td data-l="Løsning">Dette værktøj</td><td data-l="Klipper spil">Automatisk</td><td data-l="Tagger spil">Forudfyldt, træneren bekræfter</td><td data-l="Amerikansk fodbold"><span class="tag y">Ja</span></td></tr>
     </tbody>
    </table>
-   <p class="note" style="margin-top:8px">Vendor features and Hudl Assist's price as published on their sites, checked December 2026.</p>
+   <p class="note" style="margin-top:8px">Leverandørernes funktioner og Hudl Assists pris som angivet på deres hjemmesider, tjekket december 2026.</p>
   </div>
  </div>
 </section>
 
 <section class="band alt" id="pipeline">
  <div class="wrap">
-  <h2>Six steps, each one checkable on its own</h2>
-  <p>Python, OpenCV, FFmpeg and a YOLO person detector on a laptop GPU (RTX 3060, 6 GB). Nothing leaves the laptop. The tagger is one offline HTML file.</p>
+  <h2>Seks trin, som hver især kan kontrolleres</h2>
+  <p>Python, OpenCV, FFmpeg og en YOLO-persondetektor på en bærbar computers GPU (RTX 3060, 6 GB). Intet forlader computeren. Tagging-værktøjet er én offline HTML-fil.</p>
   <div class="route">
-   <div class="st"><b>Film</b><small>MP4 from an auto camera (Veo now, an XbotGo Falcon later)</small></div>
-   <div class="st hot"><b>Cut</b><small>Snap and end of every play from player speed; one clip each</small></div>
-   <div class="st hot"><b>Field</b><small>Yard lines mapped; players placed on the field; line of scrimmage</small></div>
-   <div class="st hot"><b>Series</b><small>Down and distance from the LOS, the chains and penalty flags</small></div>
-   <div class="st"><b>Tag</b><small>Coach confirms type, result and gain; the engine derives the rest</small></div>
-   <div class="st"><b>Hudl</b><small>CSV with Hudl's own column names, plus the clips</small></div>
+   <div class="st"><b>Film</b><small>MP4 fra et automatisk kamera (Veo nu, senere et XbotGo Falcon)</small></div>
+   <div class="st hot"><b>Klip</b><small>Snap og afslutning på hvert spil ud fra spillerfart; ét klip pr. spil</small></div>
+   <div class="st hot"><b>Bane</b><small>Yardlinjer kortlagt; spillere placeret på banen; line of scrimmage</small></div>
+   <div class="st hot"><b>Serie</b><small>Down og distance ud fra LOS, kæderne og straffeflag</small></div>
+   <div class="st"><b>Tag</b><small>Træneren bekræfter type, resultat og terræn; motoren udleder resten</small></div>
+   <div class="st"><b>Hudl</b><small>CSV med Hudls egne kolonnenavne plus klippene</small></div>
   </div>
   <div class="two" style="margin-top:28px">
    <div>
-    <h3>Finding the snap</h3>
-    <p>Players stand still before the snap and all move at once on it. YOLO finds every person 5 times a second; the camera's pan and zoom are removed with a similarity transform fitted to background points; speeds are measured in body heights per second, so zoom and distance from the camera don't matter. A snap is a jump of at least 0.45 in the 80th-percentile speed; the play ends when it settles back. A second, optical-flow detector catches short events like a timeout and lists them for a quick review.</p>
-    <h3>Reading the field</h3>
-    <p>Each frame is registered to a calibrated reference frame (SIFT + RANSAC homography), so the painted yard lines give every player a field position. The two teams are split by jersey shade, and the line of scrimmage is where they separate most cleanly in the stillest frame before the snap. On a stadium filmed with a panning camera, all 129 snap frames are stitched into one panorama and the yard lines are found in that.</p>
+    <h3>At finde snappet</h3>
+    <p>Spillerne står stille før snappet og bevæger sig alle på én gang på det. YOLO finder hver person 5 gange i sekundet; kameraets panorering og zoom fjernes med en similaritetstransformation tilpasset punkter i baggrunden; farten måles i kropshøjder pr. sekund, så zoom og afstand til kameraet ikke betyder noget. Et snap er et spring på mindst 0,45 i farten ved 80. percentil; spillet slutter, når den falder til ro igen. En anden detektor baseret på optisk flow fanger korte hændelser som en timeout og lægger dem på listen til hurtigt gennemsyn.</p>
+    <h3>At aflæse banen</h3>
+    <p>Hvert billede registreres til et kalibreret referencebillede (SIFT + RANSAC-homografi), så de malede yardlinjer giver hver spiller en position på banen. De to hold skilles ad på trøjefarvens lysstyrke, og line of scrimmage er der, hvor de er tydeligst adskilt i det mest stillestående billede før snappet. På et stadion filmet med et panorerende kamera bliver alle 129 snap-billeder syet sammen til ét panorama, og yardlinjerne findes i det.</p>
    </div>
    <div>
-    <h3>Using what the officials carry</h3>
-    <p>The orange chain poles are found by colour and give the line to gain on every play. The down box, a small orange marker at head height on the far sideline, matched the players' line within 0.7 yd on 5 of 6 plays. A small referee classifier (20 of 20 found) showed that the umpire always stands 5 to 7 yd on the defensive side of the ball, a second check on the spot.</p>
-    <h3>Down and distance</h3>
-    <p>Series logic runs on the measured lines: first down when the line passes the chains, a replayed down when a yellow flag appears on the grass near the ball. Which team has the ball comes from formation depth (the defence keeps safeties 8 to 12 yd deep), 86 to 92% per play across two games once possession is smoothed over a drive.</p>
+    <h3>At bruge det, dommerne bærer</h3>
+    <p>De orange kædepæle findes på farven og giver linjen til first down i hvert spil. Down-markøren, en lille orange markør i hovedhøjde på den fjerne sidelinje, ramte spillernes linje inden for 0,7 yd i 5 af 6 spil. En lille dommerklassifikator (20 af 20 fundet) viste, at umpiren altid står 5–7 yd på forsvarets side af bolden, hvilket giver et ekstra tjek af placeringen.</p>
+    <h3>Down og distance</h3>
+    <p>Serielogikken kører på de målte linjer: first down, når linjen passerer kæderne, og down spilles om, når et gult flag dukker op på græsset nær bolden. Hvilket hold der har bolden, aflæses af formationsdybden (forsvaret har safeties 8–12 yd dybt): 86–92 % pr. spil på tværs af to kampe, når boldbesiddelse udglattes over en drive.</p>
    </div>
   </div>
  </div>
@@ -150,17 +150,17 @@ footer{border-top:6px solid var(--turf)}
 
 <section class="band" id="tagger">
  <div class="wrap">
-  <h2>The tagger asks only what film can't answer</h2>
+  <h2>Tagging-værktøjet spørger kun om det, filmen ikke kan svare på</h2>
   <div class="two">
    <div>
-    <p>The coach presses one key per play (R run, P pass, K kickoff...), a number for the result, and the gain. A rules engine derives ODK, quarter, series, down, distance and yard line, and keeps them right when any earlier row is corrected.</p>
-    <p>With cutter output loaded, the video jumps to three seconds before each snap and the drive start and gain arrive pre-filled from the measured line of scrimmage, with the chains' down and distance shown as a cross-check. A plain run becomes R, Enter, Enter.</p>
-    <p>Replaying a real Hudl-tagged game of 129 plays through the engine reproduces every play type and 128 of 129 ODK values, with 25 manual inputs in total: 19 drive starts, 2 possession calls on fumbled punts and 4 fixes where the original tags were inconsistent.</p>
-    <p class="note">The screenshots show a made-up six-play series typed in for this page, with no film loaded.</p>
+    <p>Træneren trykker én tast pr. spil (R for run, P for pass, K for kickoff ...), et tal for resultatet og terrænet. En regelmotor udleder ODK, quarter, serie, down, distance og yardlinje og holder dem korrekte, når en tidligere række rettes.</p>
+    <p>Med output fra klippeværktøjet indlæst springer videoen til tre sekunder før hvert snap, og drive-start og terræn kommer forudfyldt fra den målte line of scrimmage, mens kædernes down og distance vises som krydstjek. Et almindeligt løb bliver til R, Enter, Enter.</p>
+    <p>Når en rigtig Hudl-tagget kamp med 129 spil køres igennem motoren, genskabes alle spiltyper og 128 af 129 ODK-værdier med 25 manuelle input i alt: 19 drive-starter, 2 afgørelser af boldbesiddelse ved fumlede punts og 4 rettelser, hvor de oprindelige tags var inkonsistente.</p>
+    <p class="note">Skærmbillederne viser en opdigtet serie på seks spil, tastet ind til denne side, uden film indlæst. Værktøjets brugerflade er på engelsk.</p>
    </div>
    <div>
-    <figure class="shot"><img src="tag_top.jpg" alt="Tagger with the next play card showing 2nd and 12, ball on own 46, and the play-type keys" width="800" height="400"><figcaption>The next-play card: the engine already knows it is 2nd &amp; 12 from the own 46.</figcaption></figure>
-    <figure class="shot" style="margin-top:14px"><img src="tag_log.jpg" alt="Play log with derived down, distance and yard line columns" width="800" height="295"><figcaption>The play log in Hudl's columns. Only type, result and gain were typed.</figcaption></figure>
+    <figure class="shot"><img src="tag_top.jpg" alt="Tagging-værktøjet med kort for næste spil, 2nd and 12 fra egen 46, og taster for spiltype" width="800" height="400"><figcaption>Kortet for næste spil: motoren ved allerede, at det er 2nd &amp; 12 fra egen 46.</figcaption></figure>
+    <figure class="shot" style="margin-top:14px"><img src="tag_log.jpg" alt="Spillog med udledte kolonner for down, distance og yardlinje" width="800" height="295"><figcaption>Spilloggen i Hudls kolonner. Kun type, resultat og terræn blev tastet.</figcaption></figure>
    </div>
   </div>
  </div>
@@ -168,57 +168,57 @@ footer{border-top:6px solid var(--turf)}
 
 <section class="band alt" id="results">
  <div class="wrap">
-  <h2>Measured against film with known answers</h2>
-  <p>Three games: a Veo-filmed league game between two other clubs with hand-marked truth, a Badgers away game with the club's own Hudl breakdown (129 plays), and a third game on artificial turf with no tags.</p>
+  <h2>Målt mod film med kendte facit</h2>
+  <p>Tre kampe: en Veo-filmet ligakamp mellem to andre klubber med håndmarkerede facit, en udekamp for Badgers med klubbens egen Hudl-breakdown (129 spil) og en tredje kamp på kunstgræs uden tags.</p>
   <div class="scroll">
   <table class="stack">
-   <thead><tr><th>Task</th><th>Test</th><th>Result</th><th>Status</th></tr></thead>
+   <thead><tr><th>Opgave</th><th>Test</th><th>Resultat</th><th>Status</th></tr></thead>
    <tbody>
-    <tr><td data-l="Task">Snap detection</td><td data-l="Test">1 drive, hand-marked</td><td data-l="Result">7/7 snaps within 1.5 s, 0 false alarms</td><td data-l="Status"><span class="tag y">Works</span></td></tr>
-    <tr><td data-l="Task">Snap detection, full game</td><td data-l="Test">Veo game, 3+ hours</td><td data-l="Result">173 snaps, 141 review candidates; not verified</td><td data-l="Status"><span class="tag p">Needs tuning</span></td></tr>
-    <tr><td data-l="Task">Line of scrimmage</td><td data-l="Test">110 plays vs Hudl</td><td data-l="Result">99 read; median 0.5 yd off, 76% within 1 yd, 90% within 2</td><td data-l="Status"><span class="tag y">Works</span></td></tr>
-    <tr><td data-l="Task">Down</td><td data-l="Test">109 plays vs Hudl</td><td data-l="Result">86%; 91% with penalties tagged</td><td data-l="Status"><span class="tag y">Works</span></td></tr>
-    <tr><td data-l="Task">Distance</td><td data-l="Test">109 plays vs Hudl</td><td data-l="Result">84% within 1.5 yd</td><td data-l="Status"><span class="tag y">Works</span></td></tr>
-    <tr><td data-l="Task">Offense or defense</td><td data-l="Test">Trained on one game, tested on the other</td><td data-l="Result">86% and 92% per play</td><td data-l="Status"><span class="tag p">Hint only</span></td></tr>
-    <tr><td data-l="Task">Turf field, painted numbers</td><td data-l="Test">101 plays, no truth</td><td data-l="Result">81 read; two methods agree to 0.5 yd median</td><td data-l="Status"><span class="tag p">Unscored</span></td></tr>
-    <tr><td data-l="Task">Run or pass</td><td data-l="Test">86 to 103 plays, cross-validated</td><td data-l="Result">About 70% (66% in block CV); chance is 51%</td><td data-l="Status"><span class="tag x">Not good enough</span></td></tr>
-    <tr><td data-l="Task">Kick or scrimmage play</td><td data-l="Test">Both tagged games</td><td data-l="Result">Misses half the kicks</td><td data-l="Status"><span class="tag x">Not usable</span></td></tr>
+    <tr><td data-l="Opgave">Snap-detektion</td><td data-l="Test">1 drive, håndmarkeret</td><td data-l="Resultat">7/7 snaps inden for 1,5 s, 0 falske alarmer</td><td data-l="Status"><span class="tag y">Virker</span></td></tr>
+    <tr><td data-l="Opgave">Snap-detektion, hel kamp</td><td data-l="Test">Veo-kamp, 3+ timer</td><td data-l="Resultat">173 snaps, 141 kandidater til gennemsyn; ikke verificeret</td><td data-l="Status"><span class="tag p">Kræver finjustering</span></td></tr>
+    <tr><td data-l="Opgave">Line of scrimmage</td><td data-l="Test">110 spil mod Hudl</td><td data-l="Resultat">99 aflæst; median 0,5 yd ved siden af, 76 % inden for 1 yd, 90 % inden for 2</td><td data-l="Status"><span class="tag y">Virker</span></td></tr>
+    <tr><td data-l="Opgave">Down</td><td data-l="Test">109 spil mod Hudl</td><td data-l="Resultat">86 %; 91 % med straffe tagget</td><td data-l="Status"><span class="tag y">Virker</span></td></tr>
+    <tr><td data-l="Opgave">Distance</td><td data-l="Test">109 spil mod Hudl</td><td data-l="Resultat">84 % inden for 1,5 yd</td><td data-l="Status"><span class="tag y">Virker</span></td></tr>
+    <tr><td data-l="Opgave">Offense eller defense</td><td data-l="Test">Trænet på én kamp, testet på den anden</td><td data-l="Resultat">86 % og 92 % pr. spil</td><td data-l="Status"><span class="tag p">Kun som hint</span></td></tr>
+    <tr><td data-l="Opgave">Kunstgræs, malede tal</td><td data-l="Test">101 spil, ingen facit</td><td data-l="Resultat">81 aflæst; to metoder er enige inden for 0,5 yd i median</td><td data-l="Status"><span class="tag p">Ikke målt</span></td></tr>
+    <tr><td data-l="Opgave">Run eller pass</td><td data-l="Test">86–103 spil, krydsvalideret</td><td data-l="Resultat">Omkring 70 % (66 % i blok-krydsvalidering); tilfældighed giver 51 %</td><td data-l="Status"><span class="tag x">Ikke godt nok</span></td></tr>
+    <tr><td data-l="Opgave">Kick eller scrimmage-spil</td><td data-l="Test">Begge taggede kampe</td><td data-l="Resultat">Misser halvdelen af sparkene</td><td data-l="Status"><span class="tag x">Ikke brugbart</span></td></tr>
    </tbody>
   </table>
   </div>
-  <p class="note" style="margin-top:10px">Analysis speed on the laptop: about 2.5 minutes of person detection per 7 minutes of film.</p>
+  <p class="note" style="margin-top:10px">Analysehastighed på den bærbare: omkring 2,5 minutters persondetektion pr. 7 minutters film.</p>
  </div>
 </section>
 
 <section class="band" id="principles">
  <div class="wrap">
-  <h2>Design principles behind the decisions</h2>
+  <h2>Designprincipperne bag beslutningerne</h2>
   <div class="cards">
-   <div class="card"><h3>Confirm or fix, never guess</h3><p>The machine pre-fills only what it measures well (snap time, yard line, gain, down and distance). Run or pass at about 70% stays blank: a wrong guess costs the coach more than an empty cell.</p></div>
-   <div class="card"><h3>Store inputs, derive the rest</h3><p>The tagger saves only what the coach typed. Down, distance, series and yard line are recomputed every time, so fixing play 12 corrects plays 13 to 129 too.</p></div>
-   <div class="card"><h3>Speak Hudl exactly</h3><p>Column names, ODK codes and the minus-for-own-half yard line are copied from the club's own export, so the output goes straight into the tool the club already uses.</p></div>
-   <div class="card"><h3>Err towards keeping plays</h3><p>Detected play ends run long, and doubtful motion becomes a review candidate rather than being dropped. A clip that's too long can be trimmed; a missing play is lost.</p></div>
-   <div class="card"><h3>Test against real tagged games</h3><p>A real 129-play Hudl breakdown and a hand-marked drive are fixed tests that must keep passing after every change. Tuning happens on real footage, not assumptions.</p></div>
-   <div class="card"><h3>Local, offline, few dependencies</h3><p>Film never leaves the laptop. The tagger is a single HTML file that opens in any browser with no server and no install.</p></div>
+   <div class="card"><h3>Bekræft eller ret, gæt aldrig</h3><p>Værktøjet forudfylder kun det, det måler godt (snap-tidspunkt, yardlinje, terræn, down og distance). Run eller pass med omkring 70 % træfsikkerhed forbliver tomt: et forkert gæt koster træneren mere end en tom celle.</p></div>
+   <div class="card"><h3>Gem input, udled resten</h3><p>Tagging-værktøjet gemmer kun det, træneren har tastet. Down, distance, serie og yardlinje regnes forfra hver gang, så en rettelse i spil 12 også retter spil 13 til 129.</p></div>
+   <div class="card"><h3>Tal præcis Hudls sprog</h3><p>Kolonnenavne, ODK-koder og yardlinjen med minus for egen banehalvdel er kopieret fra klubbens egen eksport, så resultatet går direkte ind i det værktøj, klubben allerede bruger.</p></div>
+   <div class="card"><h3>Hellere beholde et spil for meget</h3><p>Fundne spilafslutninger er sat lidt for lange, og tvivlsom bevægelse bliver en kandidat til gennemsyn i stedet for at blive smidt væk. Et for langt klip kan klippes til; et manglende spil er tabt.</p></div>
+   <div class="card"><h3>Test mod rigtige taggede kampe</h3><p>En rigtig Hudl-breakdown med 129 spil og en håndmarkeret drive er faste test, der skal bestås efter hver ændring. Finjustering sker på rigtige optagelser, ikke på antagelser.</p></div>
+   <div class="card"><h3>Lokalt, offline, få afhængigheder</h3><p>Filmen forlader aldrig computeren. Tagging-værktøjet er én HTML-fil, der åbner i enhver browser uden server og uden installation.</p></div>
   </div>
  </div>
 </section>
 
 <section class="band alt" id="misses">
  <div class="wrap">
-  <h2>What went wrong, and the fix for each</h2>
+  <h2>Hvad gik galt, og hvordan det blev løst</h2>
   <div class="scroll">
   <table class="stack">
-   <thead><tr><th>Problem</th><th>Fix</th><th>Outcome</th></tr></thead>
+   <thead><tr><th>Problem</th><th>Løsning</th><th>Resultat</th></tr></thead>
    <tbody>
-    <tr><td data-l="Problem">Veo exports carry a silent audio track, so there is no whistle to listen for.</td><td data-l="Fix">Detect the snap from player speed instead; keep the audio code for the club's own camera.</td><td data-l="Outcome"><span class="tag y">Fixed</span></td></tr>
-    <tr><td data-l="Problem">A timeout makes no snap, so the player-speed detector missed it.</td><td data-l="Fix">Run an optical-flow detector alongside and list its extra events as review candidates.</td><td data-l="Outcome"><span class="tag y">Fixed</span></td></tr>
-    <tr><td data-l="Problem">Referee stripes are too fine on wide film for colour rules.</td><td data-l="Fix">Embed each person with a pretrained image model and train a small logistic regression.</td><td data-l="Outcome"><span class="tag y">20 of 20 found</span></td></tr>
-    <tr><td data-l="Problem">Hudl clips from a panning camera share no single reference view of the field.</td><td data-l="Fix">Register all 129 snap frames to each other and stitch them into one panorama, then find yard lines there.</td><td data-l="Outcome"><span class="tag y">0.5 yd median</span></td></tr>
-    <tr><td data-l="Problem">On artificial turf the paint mask fired on turf texture, and about 15% of frames took sideline-direction lines for yard lines.</td><td data-l="Fix">A turf-specific paint mask; pick yard lines by the direction they converge to; require painted numbers on every tenth line.</td><td data-l="Outcome"><span class="tag p">81 of 101 read, unscored</span></td></tr>
-    <tr><td data-l="Problem">On one play the down box stood in front of a chain pole and merged with it.</td><td data-l="Fix">Fall back to the nearest chain pole within 2.5 yd.</td><td data-l="Outcome"><span class="tag p">About 2 yd off there</span></td></tr>
-    <tr><td data-l="Problem">One run-or-pass model scored 95%: a diverging fit produced NaNs that counted as correct.</td><td data-l="Fix">Check every model against shuffled labels and block cross-validation.</td><td data-l="Outcome"><span class="tag y">Caught; real figure about 70%</span></td></tr>
-    <tr><td data-l="Problem">The ball is 5 to 8 pixels and blurred, so YOLO's ball class fired on cones and helmets.</td><td data-l="Fix">Classify from how each team moves after the snap; a fine-tuned video model was also tried (59%).</td><td data-l="Outcome"><span class="tag x">Not solved; shelved</span></td></tr>
+    <tr><td data-l="Problem">Veo-eksporter har et lydløst lydspor, så der er ingen fløjte at lytte efter.</td><td data-l="Løsning">Find snappet ud fra spillerfart i stedet; behold lydkoden til klubbens eget kamera.</td><td data-l="Resultat"><span class="tag y">Løst</span></td></tr>
+    <tr><td data-l="Problem">En timeout giver intet snap, så detektoren baseret på spillerfart missede den.</td><td data-l="Løsning">Kør en detektor baseret på optisk flow ved siden af, og læg dens ekstra hændelser på listen til gennemsyn.</td><td data-l="Resultat"><span class="tag y">Løst</span></td></tr>
+    <tr><td data-l="Problem">Dommernes striber er for fine på vidvinkelfilm til farveregler.</td><td data-l="Løsning">Beskriv hver person med en fortrænet billedmodel og træn en lille logistisk regression.</td><td data-l="Resultat"><span class="tag y">20 af 20 fundet</span></td></tr>
+    <tr><td data-l="Problem">Hudl-klip fra et panorerende kamera har ikke én fælles referencevisning af banen.</td><td data-l="Løsning">Registrér alle 129 snap-billeder til hinanden, sy dem sammen til ét panorama, og find yardlinjerne der.</td><td data-l="Resultat"><span class="tag y">0,5 yd i median</span></td></tr>
+    <tr><td data-l="Problem">På kunstgræs reagerede malingsmasken på græssets tekstur, og omkring 15 % af billederne tog linjer på langs af sidelinjen for yardlinjer.</td><td data-l="Løsning">En malingsmaske specifik for kunstgræs; vælg yardlinjer ud fra den retning, de løber sammen i; kræv malede tal på hver tiende linje.</td><td data-l="Resultat"><span class="tag p">81 af 101 aflæst, ikke målt</span></td></tr>
+    <tr><td data-l="Problem">I ét spil stod down-markøren foran en kædepæl og smeltede sammen med den.</td><td data-l="Løsning">Fald tilbage på den nærmeste kædepæl inden for 2,5 yd.</td><td data-l="Resultat"><span class="tag p">Omkring 2 yd ved siden af der</span></td></tr>
+    <tr><td data-l="Problem">Én run-eller-pass-model scorede 95 %: en divergerende tilpasning gav NaN-værdier, der blev talt som rigtige.</td><td data-l="Løsning">Tjek hver model mod blandede labels og blok-krydsvalidering.</td><td data-l="Resultat"><span class="tag y">Fanget; reelt tal omkring 70 %</span></td></tr>
+    <tr><td data-l="Problem">Bolden er 5–8 pixels og sløret, så YOLOs boldklasse reagerede på kegler og hjelme.</td><td data-l="Løsning">Klassificér ud fra, hvordan hvert hold bevæger sig efter snappet; en finjusteret videomodel blev også prøvet (59 %).</td><td data-l="Resultat"><span class="tag x">Ikke løst; lagt på hylden</span></td></tr>
    </tbody>
   </table>
   </div>
@@ -228,21 +228,21 @@ footer{border-top:6px solid var(--turf)}
 <section class="band" id="insights">
  <div class="wrap two">
   <div>
-   <h2>Insights from building it</h2>
+   <h2>Indsigter fra arbejdet</h2>
    <ul>
-    <li><b>The officials carry the measurements.</b> The chain poles give the line to gain on every play, the down box marks the spot, and the umpire always stands 5 to 7 yd on the defensive side of the ball.</li>
-    <li><b>Measure in body heights.</b> Speeds in body heights per second ignore zoom and distance from the camera, which is what made one snap threshold work across a whole drive.</li>
-    <li><b>Football structure beats generic vision.</b> Whole-frame image features scored at chance on run or pass; features built on teams, attack direction and depth reached about 70%.</li>
-    <li><b>Most of a play log is arithmetic.</b> Given type, result, gain and drive starts, a rules engine rebuilt a real 129-play log with 25 manual inputs.</li>
+    <li><b>Dommerne bærer målene.</b> Kædepælene giver linjen til first down i hvert spil, down-markøren viser placeringen, og umpiren står altid 5–7 yd på forsvarets side af bolden.</li>
+    <li><b>Mål i kropshøjder.</b> Fart i kropshøjder pr. sekund er uafhængig af zoom og afstand til kameraet, og det var det, der fik én snap-tærskel til at virke gennem en hel drive.</li>
+    <li><b>Spillets struktur slår generisk billedgenkendelse.</b> Billedtræk fra hele billedet ramte på tilfældighedsniveau på run eller pass; træk bygget på hold, angrebsretning og dybde nåede omkring 70 %.</li>
+    <li><b>Det meste af en spillog er regnestykker.</b> Ud fra type, resultat, terræn og drive-starter genopbyggede en regelmotor en rigtig spillog med 129 spil med 25 manuelle input.</li>
    </ul>
   </div>
   <div>
-   <h2>What I learned</h2>
+   <h2>Hvad jeg har lært</h2>
    <ul>
-    <li>Get a fixed truth set first: a hand-marked drive and a real tagged game made every change measurable in seconds.</li>
-    <li>Distrust a result that looks too good; shuffled labels are a cheap check.</li>
-    <li>Pick the problem the footage can answer. Yard lines and jerseys are visible on wide film; the ball is not.</li>
-    <li>A hundred labelled plays is not enough for a video model. More tagged games matter more than a bigger network.</li>
+    <li>Få et fast facitsæt først: en håndmarkeret drive og en rigtig tagget kamp gjorde hver ændring målbar på sekunder.</li>
+    <li>Mistro et resultat, der ser for godt ud; blandede labels er et billigt tjek.</li>
+    <li>Vælg det problem, optagelserne kan svare på. Yardlinjer og trøjer kan ses på vidvinkelfilm; bolden kan ikke.</li>
+    <li>Hundrede labelede spil er ikke nok til en videomodel. Flere taggede kampe betyder mere end et større netværk.</li>
    </ul>
   </div>
  </div>
@@ -251,22 +251,22 @@ footer{border-top:6px solid var(--turf)}
 <section class="band alt" id="next">
  <div class="wrap two">
   <div>
-   <h2>Built today</h2>
+   <h2>Bygget i dag</h2>
    <ul>
-    <li>Play cutter with review page and clip export</li>
-    <li>Line of scrimmage, chains, down box and referee detection</li>
-    <li>Down and distance from film, and an offense-or-defense hint</li>
-    <li>Tagger with rules engine, cutter import and Hudl CSV export</li>
+    <li>Klippeværktøj med gennemsynsside og eksport af klip</li>
+    <li>Detektion af line of scrimmage, kæder, down-markør og dommere</li>
+    <li>Down og distance fra film samt et hint om offense eller defense</li>
+    <li>Tagging-værktøj med regelmotor, import fra klippeværktøjet og Hudl CSV-eksport</li>
    </ul>
   </div>
   <div>
-   <h2>Planned, not built</h2>
+   <h2>Planlagt, ikke bygget</h2>
    <ul>
-    <li>Tune the full-game review list (141 candidates is too many)</li>
-    <li>Calibrate the field automatically instead of by hand per camera position</li>
-    <li>Read the scoreboard overlay and the down-box number on higher-resolution film</li>
-    <li>Run or pass again once more of the club's tagged games are exported</li>
-    <li>Confirm Hudl's import matches rows to clips by order</li>
+    <li>Finjustér gennemsynslisten for en hel kamp (141 kandidater er for mange)</li>
+    <li>Kalibrér banen automatisk i stedet for i hånden for hver kameraposition</li>
+    <li>Aflæs scoreboard-grafikken og tallet på down-markøren på film i højere opløsning</li>
+    <li>Prøv run eller pass igen, når flere af klubbens taggede kampe er eksporteret</li>
+    <li>Bekræft, at Hudls import matcher rækker til klip efter rækkefølge</li>
    </ul>
   </div>
  </div>
@@ -274,8 +274,8 @@ footer{border-top:6px solid var(--turf)}
 
 <footer class="band">
  <div class="wrap">
-  <p class="note">Built by Anders Søby, M.Sc. Sport Science and Health, Head Coach Odense Badgers, with Claude Code as coding partner. Figures are from the project's own test runs and notes, December 2026. Screenshots show the tool only; no game footage is shown, to keep players and other clubs out of the page.</p>
-  <p class="note"><a href="../">&larr; Back to portfolio</a></p>
+  <p class="note">Bygget af Anders Søby, cand.scient. i Idræt &amp; Sundhed, cheftræner i Odense Badgers, med Claude Code som kodepartner. Tallene stammer fra projektets egne testkørsler og noter, december 2026. Skærmbillederne viser kun værktøjet; der vises ingen kampoptagelser, så spillere og andre klubber holdes ude af siden.</p>
+  <p class="note"><a href="../">&larr; Tilbage til portfolio</a></p>
  </div>
 </footer>
 
