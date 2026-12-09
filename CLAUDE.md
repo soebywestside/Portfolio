@@ -15,6 +15,8 @@ index.html            Front page (Danish): hero with portrait and profile, CV (e
 img/                  Photos for the front page (portrait.jpg, headcoach-field.jpg)
 uddannelse/           Education sub page (Danish): thesis, bachelor project, internships
                       (DVF, VK Kono), selected exam projects, courses, competence profile
+om-mig/               About sub page (Danish): Anders's path into sport and how he coaches
+                      and leads; linked from the front page hero ("Mere om mig")
 badgers-film/         Case study: film tool for Odense Badgers (Danish)
 cycling-ai/           Case study: AI_bike_analyst (Danish), screenshots in cycling-ai/img/
 ref-clock/            Case study: Ref Clock Garmin referee app (Danish)
@@ -75,6 +77,9 @@ Matches the three case studies.
 - CV sections: rows with the dates in a left column (stacked on phones under ~620 px);
   skills as cards. The CV bands use the ink colour as accent, not a project colour.
 - Fonts: Barlow Condensed 700 for headings, Inter for body (Google Fonts).
+- Portraits and the photos on om-mig/: rounded corners (8 px) and a soft shadow, no
+  coloured border line (Anders found the green bottom line didn't fit). No captions under
+  the om-mig photos.
 - Dark title band (`--night: #14171c`) with portrait. A second dark band introduces the
   projects with a row of four key figures.
 - One full-width band per project, alternating white and light grey, with a 6 px top
