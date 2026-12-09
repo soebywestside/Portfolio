@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uddannelse · Anders Kirkemann Søby</title>
+<meta name="description" content="Uddannelse: cand.scient. og bachelor i Idræt & Sundhed fra SDU. Speciale om iskæmisk prækonditionering hos elitevægtløftere, bachelorprojekt om træner-atlet-relationen, praktik hos Dansk Vægtløftnings-Forbund og VK Kono samt udvalgte projekter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Education sub page: same system as the front page. Dark title band, sticky
+   section nav, white and light-grey bands with the ink colour as accent. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0f1012);--ink:light-dark(#14161a,#e9ebee);--mute:light-dark(#555b65,#a3a9b3);
+ --line:light-dark(#dfe2e6,#2a2e36);--panel:light-dark(#f3f4f6,#17191e);
+ --night:#14171c;--nightink:#eef0f3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,5.6vw,60px);max-width:20ch}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
+h3{font-size:21px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+ul{padding-left:20px;margin:0 0 12px;max-width:68ch}
+li{margin-bottom:6px}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel)}
+
+/* Title band */
+.hero{background:var(--night);color:var(--nightink)}
+.back{display:inline-block;color:#b9bec6;font-size:15px;text-decoration:none;margin-bottom:18px}.back:hover{color:#fff;text-decoration:underline}
+.kicker{font:600 15px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9aa1ab;margin-bottom:14px}
+.lede{font-size:19px;color:#c9ced5;max-width:62ch;margin-top:16px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:2px;margin-top:30px}
+.fg{background:#1d2128;padding:14px 16px;border-top:4px solid #eef0f3}
+.fg b{display:block;font:700 clamp(26px,3vw,34px)/1.05 "Barlow Condensed",sans-serif;color:#fff}
+.fg span{display:block;font-size:14px;color:#b9bec6;margin-top:6px}
+
+/* Section nav */
+.nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;padding:6px 12px;border-radius:6px}
+.nav a:hover,.nav a:focus-visible{background:var(--panel)}
+@media(max-width:900px){.nav{position:static}}
+
+/* Content */
+.sec{border-top:6px solid var(--ink)}
+.num{font:700 16px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:block;margin-bottom:8px}
+.context{color:var(--mute);font-size:15px;margin-bottom:18px}
+.title{font-style:italic;color:var(--mute);border-left:4px solid var(--line);padding-left:14px;margin:0 0 18px;max-width:68ch}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.facts{background:var(--panel);border-top:4px solid var(--ink);padding:16px 18px}
+.alt .facts{background:var(--bg)}
+.facts dl{margin:0;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 14px;font-size:15px}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+@media(max-width:480px){.facts dl{grid-template-columns:minmax(0,1fr)}.facts dd{margin-bottom:6px}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:8px}
+.card{border-top:4px solid var(--ink);background:var(--bg);padding:18px}
+.card .meta{color:var(--mute);font-size:14px;margin-bottom:10px}
+.card p{font-size:15px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.card ul{font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(20px,3vw,40px)}
+.note{font-size:14px;color:var(--mute)}
+footer{background:var(--night);color:#c3c8cf;font-size:15px}
+footer b{color:#fff}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap">
+  <a class="back" href="../">&larr; Tilbage til portfolio</a>
+  <p class="kicker">Uddannelse</p>
+  <h1>Idræt &amp; Sundhed på SDU: speciale, projekter og praktik</h1>
+  <p class="lede">Jeg er cand.scient. i Idræt &amp; Sundhed med specialisering i konkurrence- og eliteidræt. Her er en kort gennemgang af mit speciale, mit bachelorprojekt, mine to praktikforløb og et udvalg af de projekter, jeg har lavet undervejs.</p>
+  <div class="figs">
+   <div class="fg"><b>Cand.scient.</b><span>Idræt &amp; Sundhed, konkurrence- og eliteidræt, SDU 2023–2025</span></div>
+   <div class="fg"><b>Bachelor</b><span>Idræt &amp; Sundhed, fysisk aktivitet, træning og sundhed, SDU 2018–2023</span></div>
+   <div class="fg"><b>2 praktikforløb</b><span>Dansk Vægtløftnings-Forbund og VK Kono</span></div>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Indhold">
+ <a href="#speciale">Speciale</a><a href="#bachelor">Bachelorprojekt</a><a href="#praktik">Praktik</a><a href="#projekter">Projekter</a><a href="#fag">Fag</a><a href="#kompetencer">Kompetencer</a><a href="#kontakt">Kontakt</a>
+</nav>
+
+<section class="band sec" id="speciale">
+ <div class="wrap">
+  <span class="num">Speciale · 2025</span>
+  <h2>Iskæmisk prækonditionering hos danske elitevægtløftere</h2>
+  <p class="title">"Effekten af iskæmisk prækonditionering i form af akut passiv blood-flow restriktion (BFR) på løfteperformance (træk) hos danske elitevægtløftere"</p>
+  <div class="two">
+   <div>
+    <p>Iskæmisk prækonditionering (IPC) betyder, at blodtilførslen til musklerne lukkes kortvarigt med en manchet og derefter åbnes igen, et par gange i træk før træning eller konkurrence. Metoden er foreslået som en måde at forbedre præstationen i styrkesport på. Jeg undersøgte, om IPC påvirker trækket hos danske elitevægtløftere. Ifølge specialets litteraturgennemgang er det det første studie af IPC i vægtløftning.</p>
+    <h3>Sådan gjorde jeg</h3>
+    <p>To mandlige elitevægtløftere gennemførte tre sessioner i tilfældig og balanceret rækkefølge: kontrol, SHAM (manchet med lavt tryk) og IPC. Ved IPC sad manchetterne øverst på begge lår i tre runder med 5 minutters lukning og 5 minutters genåbning. Løftene blev filmet med 240 billeder i sekundet, og ud fra stangens bevægelse beregnede jeg kraft, hastighed, effekt og forskydning samt tiden til hver topværdi. Løfterne vurderede også den oplevede anstrengelse (RPE).</p>
+    <h3>Hvad jeg fandt</h3>
+    <ul>
+     <li>Efter IPC nåede stangen sine topværdier tidligere i løftet, især ved 80 % af 1RM. Det tyder på bedre neuromuskulær timing og en mere effektiv bevægelse.</li>
+     <li>Ved maksimale løft (100 % af 1RM) var effekterne mere uensartede og individuelle.</li>
+     <li>Begge løftere oplevede løftene som lettere efter IPC end efter kontrol og SHAM.</li>
+    </ul>
+    <h3>Hvad det kan bruges til</h3>
+    <p>IPC er ikke en universel præstationsfremmer, men kan være et supplement til opvarmningen, der afprøves og tilpasses den enkelte løfter. Den største relevans er sandsynligvis i opvarmningsløft og tidlige forsøg i konkurrence. Med kun to deltagere er studiet et casestudie, og større studier med vægtløftningsspecifikke protokoller og test i rigtige konkurrencer er nødvendige.</p>
+   </div>
+   <aside class="facts" aria-label="Fakta om specialet">
+    <dl>
+     <dt>Design</dt><dd>Randomiseret, balanceret crossover-casestudie</dd>
+     <dt>Deltagere</dt><dd>To danske elitevægtløftere</dd>
+     <dt>Betingelser</dt><dd>Kontrol, SHAM og IPC</dd>
+     <dt>Protokol</dt><dd>3 × 5 min. lukning og 5 min. genåbning, manchetter på begge lår</dd>
+     <dt>Målinger</dt><dd>Videoanalyse af stangen ved 240 fps; kraft, hastighed, effekt, forskydning, tid til top og RPE</dd>
+     <dt>Belastning</dt><dd>100 % og 80 % af 1RM i træk</dd>
+     <dt>Vejledere</dt><dd>Per Aagaard og Jens Bojsen-Møller</dd>
+     <dt>Opbygning</dt><dd>Videnskabelig artikel plus manchet om IPC's mekanismer og anvendelse i sport</dd>
+    </dl>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="bachelor">
+ <div class="wrap">
+  <span class="num">Bachelorprojekt · 2023</span>
+  <h2>Træner-atlet-relationen og psykologisk tryghed i vægtløftning</h2>
+  <p class="title">"En kvalitativ undersøgelse af sub- og ikke-elite vægtløfteres oplevelser"</p>
+  <div class="two">
+   <div>
+    <p>Relationer betyder meget i sport. Projektet undersøgte forholdet mellem træner og atlet i vægtløftning og de udfordringer, løfterne selv oplever i det, både i og uden for konkurrence.</p>
+    <p>Jeg interviewede fire danske vægtløftere uden for eliten og analyserede interviewene tematisk. Træner-atlet-relationen trådte frem som det gennemgående tema og blev derfor projektets fokus. Analysen bygger på Team Danmarks sportspsykologiske model og teori om psykologisk tryghed og relationel coaching.</p>
+    <h3>Hvad jeg fandt</h3>
+    <ul>
+     <li>Et negativt forhold til træneren påvirkede både præstation og mentalt velvære. De løftere, hvis træner hverken skabte et trygt miljø eller så dem som hele mennesker, oplevede flest udfordringer.</li>
+     <li>Alene det at have en træner var ofte positivt, men et godt forhold havde en tydeligt større effekt.</li>
+     <li>Resultaterne stemmer overens med anden forskning i psykologisk tryghed i sport. Jeg peger på, at trænerudannelsen bør have fokus på at skabe trygge miljøer.</li>
+    </ul>
+    <p class="note">Begrænsning: projektet viser kun atleternes side af relationen, og interviewene var oprindeligt lavet til et bredere spørgsmål.</p>
+   </div>
+   <aside class="facts" aria-label="Fakta om bachelorprojektet">
+    <dl>
+     <dt>Metode</dt><dd>Fire kvalitative interviews, tematisk analyse</dd>
+     <dt>Deltagere</dt><dd>Danske vægtløftere uden for eliten</dd>
+     <dt>Teori</dt><dd>Team Danmarks sportspsykologiske model, psykologisk tryghed, relationel coaching</dd>
+     <dt>Afleveret</dt><dd>Januar 2023</dd>
+    </dl>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="praktik">
+ <div class="wrap">
+  <span class="num">Praktik</span>
+  <h2>To praktikforløb i vægtløftningen</h2>
+  <div class="cards">
+   <div class="card">
+    <h3>Dansk Vægtløftnings-Forbund: et ATK til vægtløftning</h3>
+    <p class="meta">Kandidat · Elitemiljøer i praksis · november 2024 – januar 2025</p>
+    <p>DVF havde været igennem et generationsskifte i både organisation og trænerteams og manglede en fælles ramme for træning af løftere i forskellige aldre. Som projektmedarbejder udviklede jeg et vægtløftningsspecifikt aldersrelateret træningskoncept (ATK) til brug i både klubber og på landsholdet.</p>
+    <ul>
+     <li>Bygget på Team Danmarks ATK 2.0, LTAD-modellens syv faser og Henriksens model for talentudviklingsmiljøer, tilpasset dansk vægtløftning.</li>
+     <li>Litteraturstudie, analyse af DVF's egne træningsplaner og strategier og løbende sparring med landsholdskoordinatoren.</li>
+     <li>Leveret til tiden med anbefalinger til, hvordan konceptet kan testes og indføres i praksis.</li>
+    </ul>
+    <p><strong>Det lærte jeg:</strong> Frivillige landstrænere har begrænset tid, så inddragelsen måtte gå gennem landsholdskoordinatoren. Et koncept kræver tæt samarbejde med trænere og ledere for at blive brugt, og den egentlige test kommer først, når det indføres.</p>
+   </div>
+   <div class="card">
+    <h3>VK Kono: "Stærkere Kono" og DM i vægtløftning 2022</h3>
+    <p class="meta">Bachelor · Projektforløb med ekstern partner · januar – maj 2022</p>
+    <p>Idéen var at holde et stævne for klubben. Det blev til Danmarksmesterskaberne i vægtløftning 2022, som jeg var projektleder og ansvarlig for. DM var tilbage på Fyn for første gang i 25 år.</p>
+    <ul>
+     <li>Omkring 30 af klubbens cirka 180 medlemmer hjalp som frivillige.</li>
+     <li>Projektet var organiseret som et netværk med projektlederen i midten, fordi jeg var den eneste, der arbejdede på det på fuld tid.</li>
+     <li>Evalueringen brugte selvbestemmelsesteori (Deci &amp; Ryan) til at forstå, hvad der motiverer frivillige, og hvordan ledelse af frivillige adskiller sig fra lønnet projektarbejde.</li>
+    </ul>
+    <p><strong>Det lærte jeg:</strong> Anerkendelse af de frivilliges indsats styrker tilhørsforholdet til klubben. Rammerne for et projekt (omfang, tid og økonomi) skal aftales tydeligt med bestyrelsen fra start, og ikke alle planlagte leverancer nåede i mål.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="projekter">
+ <div class="wrap">
+  <span class="num">Udvalgte projekter</span>
+  <h2>Eksamensprojekter fra kandidat og bachelor</h2>
+  <p class="context">De fleste er gruppeprojekter, hvor jeg har skrevet sammen med tre andre studerende.</p>
+  <div class="cards">
+   <div class="card">
+    <h3>Blood flow restriction i et blokperiodiseret program til vægtløftning</h3>
+    <p class="meta">Kandidat · Anvendt sportsfysiologi · 2024 · individuel opgave</p>
+    <p>Arbejdskravsanalyse af olympisk vægtløftning og et blokperiodiseret træningsprogram med BFR-træning frem mod konkurrence, bygget på evidensbaserede metoder og med plads til individuel tilpasning. Opgaven pegede frem mod specialet.</p>
+   </div>
+   <div class="card">
+    <h3>Istopia: talentudvikling i Esbjerg Ishockey Klub</h3>
+    <p class="meta">Kandidat · Talentudvikling og elitesport · 2023 · gruppeprojekt</p>
+    <p>Klubben leverede ikke nok spillere til ligaholdet Esbjerg Energy og udvalgte talenter allerede fra U11. Vi beskrev en "utopisk" udgave af klubben bygget på det økologiske talentparadigme (Henriksen) med tiltag til at udvikle flere spillere til ligaholdet.</p>
+   </div>
+   <div class="card">
+    <h3>Præstationsoptimering i Esbjerg fB</h3>
+    <p class="meta">Kandidat · Præstationsoptimering · 2023 · gruppeprojekt</p>
+    <p>Arbejdskravsanalyse af markspillere på et seniorhold i 2. division og en plan for test og træning af blandt andet den aerobe og anaerobe kapacitet, gentagne sprint og nedtrapping før kamp.</p>
+   </div>
+   <div class="card">
+    <h3>Rekruttering og fastholdelse af frivillige trænere i OKS</h3>
+    <p class="meta">Kandidat · Organisering og implementering · 2024 · gruppeprojekt</p>
+    <p>Odense Kammeraternes Sportsklub ville leve op til DBU's anbefaling om én træner pr. otte spillere, men manglede frivillige. Vi lavede et bud på en strategi for at rekruttere og fastholde frivillige ud fra Hoye et al.'s fem stadier i strategisk management og så på klubbens kultur med Schein.</p>
+   </div>
+   <div class="card">
+    <h3>Skadesforebyggende træning for U16 i amerikansk fodbold</h3>
+    <p class="meta">Bachelor · Sundhedsprojekter i praksis · 2020 · gruppeprojekt</p>
+    <p>Et syv ugers forløb for ti spillere på Odense Badgers' U16-hold med styrketræning og korrigerende øvelser tre gange om ugen, delvist efter "Skadefri"-protokollen. Muskelstyrken steg, hvilket vi tilskrev tilpasninger i nervesystemet; ændringer i muskler og sener kræver længere tid.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="fag">
+ <div class="wrap">
+  <span class="num">Fag</span>
+  <h2>Relevante fag</h2>
+  <div class="cols">
+   <div>
+    <h3>Kandidat: konkurrence- og eliteidræt</h3>
+    <ul>
+     <li>Talentudvikling og elitesport</li>
+     <li>Præstationsoptimering</li>
+     <li>Organisering og implementering i talent- og elitemiljøer</li>
+     <li>Fordybelse i anvendt sportsfysiologi</li>
+     <li>Elitemiljøer i praksis (projektorienteret forløb hos DVF)</li>
+     <li>Videnskabsteori og forskningsmetoder; anvendt videnskabelig metode</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Bachelor: fysisk aktivitet, træning og sundhed</h3>
+    <ul>
+     <li>Målrettet træning i teori og praksis</li>
+     <li>Sundhedsprojekter i praksis</li>
+     <li>Teamudvikling og sportspsykologi (valgfag)</li>
+     <li>Projektstyring og ledelse (tilvalg i projektstyring)</li>
+     <li>Projektforløb med ekstern partner (VK Kono)</li>
+     <li>Kvalitative og kvantitative forskningsmetoder</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="kompetencer">
+ <div class="wrap">
+  <span class="num">Kompetencer</span>
+  <h2>Det kan jeg</h2>
+  <p>Som cand.scient. med specialisering i konkurrence- og eliteidræt kan jeg:</p>
+  <ul>
+   <li>bruge test, screening og interventioner til at finde, udvælge og udvikle talenter og eliteudøvere</li>
+   <li>analysere, vurdere og udvikle de praktiske processer i konkurrence- og eliteidræt</li>
+   <li>bruge teoretisk og praktisk viden i den organisatoriske og ledelsesmæssige udvikling af talent- og elitemiljøer</li>
+   <li>rådgive ud fra forskningsbaseret viden og medvirke i videnskabelige projekter inden for idræt og sundhed</li>
+  </ul>
+ </div>
+</section>
+
+<footer class="band" id="kontakt">
+ <div class="wrap">
+  <p><b>Anders Kirkemann Søby</b> · cand.scient. i Idræt &amp; Sundhed (SDU) · Odense</p>
+  <p style="margin:0"><a href="mailto:anderssoeby@gmail.com">anderssoeby@gmail.com</a> · <a href="../">&larr; Tilbage til portfolio</a></p>
+ </div>
+</footer>
+
+</body>
+</html>

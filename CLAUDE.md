@@ -13,13 +13,16 @@ index.html            Front page (Danish): hero with portrait and profile, CV (e
                       and volunteer work, jobs, skills), then project intro with key figures and
                       four project sections
 img/                  Photos for the front page (portrait.jpg, headcoach-field.jpg)
+uddannelse/           Education sub page (Danish): thesis, bachelor project, internships
+                      (DVF, VK Kono), selected exam projects, courses, competence profile
 badgers-film/         Case study: film tool for Odense Badgers (Danish)
 cycling-ai/           Case study: AI_bike_analyst (Danish), screenshots in cycling-ai/img/
 ref-clock/            Case study: Ref Clock Garmin referee app (Danish)
 ```
 
 The front page links to each case study with a "Læs hele casen" button. Each case
-study links back with "← Back to portfolio" (`href="../"`) at the top and bottom.
+study and the education page link back with "← Tilbage til portfolio" (`href="../"`)
+at the top and bottom. The front page's Uddannelse section links to `uddannelse/`.
 
 ## Audience and purpose
 
@@ -27,6 +30,13 @@ Sent with job applications in Danish sport: specialforbund, DIF/DGI/Team Danmark
 municipal sport and health roles, and AI/digital roles in sport. The site is both a CV
 and a portfolio: the CV comes first, then the projects showing how Anders uses Claude
 and builds AI and digital tools in practice.
+
+The education page is summarised from Anders's own reports in his study folders
+(OneDrive Kopi\Idræt & Sundhed: Kandidat\Speciale\Speciale samlet.pdf,
+Bachelorprojekt\Bacheloropgave.pdf, the DVF reflection report, the VK Kono evaluation
+report and exam papers). No grades. Never publish anything from the diplomas or diploma
+supplements (they contain his CPR number), interview recordings, participant data or
+co-students' names; leave out internal conflicts described in the reports.
 
 CV content comes from Anders's own CV (newest version: `Anders K Søby CV.pdf` in his
 Jobsøgning folder, outside this repo). Only use facts from there or from Anders himself.
